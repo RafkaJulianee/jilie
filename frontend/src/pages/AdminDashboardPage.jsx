@@ -1,0 +1,886 @@
+import { useCallback, useEffect, useState } from 'react';
+import { adminApi } from '../api/services';
+import { extractApiError } from '../api/client';
+import { AppShell } from '../components/layout/AppShell';
+import { Modal } from '../components/common/Modal';
+import { SquiggleUnderline } from '../components/common/PlayfulMotifs';
+import { EmptyState, ErrorBanner, LoadingState, SuccessBanner } from '../components/common/StateViews';
+
+const TABS = [
+  { key: 'overview', label: 'Ringkasan & Statistik' },
+  { key: 'reports', label: 'Laporan Moderasi' },
+  { key: 'users', label: 'Manajemen Pengguna' },
+  { key: 'regions', label: 'Kelola Wilayah' },
+];
+
+export function AdminDashboardPage() {
+  const [activeTab, setActiveTab] = useState('overview');
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+
+  const [stats, setStats] = useState(null);
+  const [statsLoading, setStatsLoading] = useState(true);
+
+  const [usersData, setUsersData] = useState({ data: [], total: 0 });
+  const [usersLoading, setUsersLoading] = useState(false);
+  const [userSearch, setUserSearch] = useState('');
+  const [userStatusFilter, setUserStatusFilter] = useState('');
+  const [statusModalUser, setStatusModalUser] = useState(null);
+  const [statusForm, setStatusForm] = useState({ account_status: 'suspended', suspended_until: '', ban_reason: '' });
+
+  const [reportsData, setReportsData] = useState({ data: [], total: 0 });
+  const [reportsLoading, setReportsLoading] = useState(false);
+  const [reportStatusFilter, setReportStatusFilter] = useState('pending');
+  const [reviewReport, setReviewReport] = useState(null);
+  const [reviewForm, setReviewForm] = useState({ status: 'resolved', action_taken: 'warning', moderator_notes: '', suspended_until: '' });
+
+  const [countries, setCountries] = useState([]);
+  const [provinces, setProvinces] = useState([]);
+  const [cities, setCities] = useState([]);
+  const [selectedCountryId, setSelectedCountryId] = useState('');
+  const [selectedProvinceId, setSelectedProvinceId] = useState('');
+  const [regionsLoading, setRegionsLoading] = useState(false);
+  const [newCountry, setNewCountry] = useState({ code: '', name: '' });
+  const [newProvince, setNewProvince] = useState({ name: '', code: '' });
+  const [newCity, setNewCity] = useState({ name: '', type: 'kota' });
+
+  const loadStats = useCallback(async () => {
+    setStatsLoading(true);
+    try {
+      const data = await adminApi.stats();
+      setStats(data);
+    } catch (err) {
+      setError(extractApiError(err, 'Gagal memuat statistik admin.'));
+    } finally {
+      setStatsLoading(false);
+    }
+  }, []);
+
+  const loadUsers = useCallback(async () => {
+    setUsersLoading(true);
+    try {
+      const data = await adminApi.users({
+        search: userSearch || undefined,
+        account_status: userStatusFilter || undefined,
+        per_page: 25,
+      });
+      setUsersData(data);
+    } catch (err) {
+      setError(extractApiError(err, 'Gagal memuat daftar pengguna.'));
+    } finally {
+      setUsersLoading(false);
+    }
+  }, [userSearch, userStatusFilter]);
+
+  const loadReports = useCallback(async () => {
+    setReportsLoading(true);
+    try {
+      const data = await adminApi.reports({
+        status: reportStatusFilter || undefined,
+        per_page: 25,
+      });
+      setReportsData(data);
+    } catch (err) {
+      setError(extractApiError(err, 'Gagal memuat daftar laporan.'));
+    } finally {
+      setReportsLoading(false);
+    }
+  }, [reportStatusFilter]);
+
+  const loadRegions = useCallback(async () => {
+    setRegionsLoading(true);
+    try {
+      const countryList = await adminApi.countries();
+      setCountries(countryList);
+      const cid = selectedCountryId || (countryList[0] ? String(countryList[0].id) : '');
+      if (!selectedCountryId && cid) setSelectedCountryId(cid);
+
+      if (cid) {
+        const provinceList = await adminApi.provinces(cid);
+        setProvinces(provinceList);
+        const pid =
+          selectedProvinceId && provinceList.some((p) => String(p.id) === selectedProvinceId)
+            ? selectedProvinceId
+            : provinceList[0]
+            ? String(provinceList[0].id)
+            : '';
+        if (pid !== selectedProvinceId) setSelectedProvinceId(pid);
+        if (pid) {
+          const cityList = await adminApi.cities(pid);
+          setCities(cityList);
+        } else {
+          setCities([]);
+        }
+      }
+    } catch (err) {
+      setError(extractApiError(err, 'Gagal memuat data wilayah admin.'));
+    } finally {
+      setRegionsLoading(false);
+    }
+  }, [selectedCountryId, selectedProvinceId]);
+
+  useEffect(() => {
+    loadStats();
+  }, [loadStats]);
+
+  useEffect(() => {
+    if (activeTab === 'users') loadUsers();
+    if (activeTab === 'reports') loadReports();
+    if (activeTab === 'regions') loadRegions();
+  }, [activeTab, loadUsers, loadReports, loadRegions]);
+
+  const handleOpenUserStatus = (item) => {
+    setStatusModalUser(item);
+    const tomorrow = new Date(Date.now() + 24 * 3600 * 1000).toISOString().slice(0, 16);
+    setStatusForm({
+      account_status: item.account_status === 'active' ? 'suspended' : 'active',
+      suspended_until: tomorrow,
+      ban_reason: item.ban_reason || '',
+    });
+  };
+
+  const handleSaveUserStatus = async (event) => {
+    event.preventDefault();
+    if (!statusModalUser) return;
+    setError('');
+    setSuccess('');
+
+    try {
+      await adminApi.updateUserStatus(statusModalUser.id, {
+        account_status: statusForm.account_status,
+        suspended_until: statusForm.account_status === 'suspended' ? statusForm.suspended_until : null,
+        ban_reason: statusForm.account_status === 'active' ? null : statusForm.ban_reason,
+      });
+      setStatusModalUser(null);
+      setSuccess('Status akun pengguna diperbarui.');
+      loadUsers();
+      loadStats();
+    } catch (err) {
+      setError(extractApiError(err, 'Gagal memperbarui status akun.'));
+    }
+  };
+
+  const handleOpenReport = async (item) => {
+    setError('');
+    try {
+      const detail = await adminApi.reportDetail(item.id);
+      setReviewReport(detail);
+      const tomorrow = new Date(Date.now() + 24 * 3600 * 1000).toISOString().slice(0, 16);
+      setReviewForm({
+        status: detail.status === 'pending' ? 'resolved' : detail.status,
+        action_taken: detail.action_taken || 'warning',
+        moderator_notes: detail.moderator_notes || '',
+        suspended_until: tomorrow,
+      });
+    } catch (err) {
+      setError(extractApiError(err, 'Gagal memuat detail laporan.'));
+    }
+  };
+
+  const handleSubmitReview = async (event) => {
+    event.preventDefault();
+    if (!reviewReport) return;
+    setError('');
+    setSuccess('');
+
+    try {
+      await adminApi.reviewReport(reviewReport.id, {
+        status: reviewForm.status,
+        action_taken: reviewForm.action_taken,
+        moderator_notes: reviewForm.moderator_notes || null,
+        suspended_until: reviewForm.action_taken === 'suspended' ? reviewForm.suspended_until : null,
+      });
+      setReviewReport(null);
+      setSuccess('Laporan berhasil ditindaklanjuti.');
+      loadReports();
+      loadStats();
+    } catch (err) {
+      setError(extractApiError(err, 'Gagal menindaklanjuti laporan.'));
+    }
+  };
+
+  const handleAddCountry = async (e) => {
+    e.preventDefault();
+    setError('');
+    setSuccess('');
+    try {
+      await adminApi.createCountry(newCountry);
+      setNewCountry({ code: '', name: '' });
+      setSuccess('Negara berhasil ditambahkan.');
+      loadRegions();
+    } catch (err) {
+      setError(extractApiError(err, 'Gagal menambahkan negara.'));
+    }
+  };
+
+  const handleAddProvince = async (e) => {
+    e.preventDefault();
+    if (!selectedCountryId) return;
+    setError('');
+    setSuccess('');
+    try {
+      await adminApi.createProvince({ ...newProvince, country_id: Number(selectedCountryId) });
+      setNewProvince({ name: '', code: '' });
+      setSuccess('Provinsi berhasil ditambahkan.');
+      loadRegions();
+    } catch (err) {
+      setError(extractApiError(err, 'Gagal menambahkan provinsi.'));
+    }
+  };
+
+  const handleAddCity = async (e) => {
+    e.preventDefault();
+    if (!selectedProvinceId) return;
+    setError('');
+    setSuccess('');
+    try {
+      await adminApi.createCity({ ...newCity, province_id: Number(selectedProvinceId) });
+      setNewCity({ name: '', type: 'kota' });
+      setSuccess('Kabupaten/kota berhasil ditambahkan.');
+      loadRegions();
+    } catch (err) {
+      setError(extractApiError(err, 'Gagal menambahkan kabupaten/kota.'));
+    }
+  };
+
+  const handleDeleteRegion = async (type, id) => {
+    setError('');
+    setSuccess('');
+    try {
+      if (type === 'country') await adminApi.deleteCountry(id);
+      if (type === 'province') await adminApi.deleteProvince(id);
+      if (type === 'city') await adminApi.deleteCity(id);
+      setSuccess('Data wilayah dihapus.');
+      loadRegions();
+    } catch (err) {
+      setError(extractApiError(err, 'Wilayah tidak dapat dihapus karena masih digunakan.'));
+    }
+  };
+
+  const summary = stats?.summary || {};
+
+  return (
+    <AppShell fullWidth>
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#18243E] pb-6">
+          <div>
+            <h1 className="text-3xl font-extrabold text-[#F8FAFC]">
+              Dashboard{' '}
+              <span className="relative inline-block font-serif-accent font-normal text-[#60A5FA]">
+                Admin & Moderasi
+                <SquiggleUnderline color="#FACC15" className="absolute -bottom-1.5 left-0 h-2.5 w-full" />
+              </span>
+            </h1>
+            <p className="mt-2 text-sm text-[#CBD5E1]">
+              Pantau aktivitas platform, tindak lanjuti laporan pelanggaran, kelola akun, dan atur master wilayah.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              loadStats();
+              if (activeTab === 'users') loadUsers();
+              if (activeTab === 'reports') loadReports();
+              if (activeTab === 'regions') loadRegions();
+            }}
+            className="min-h-[44px] rounded-full border border-[#263B63] bg-[#0D1528] px-5 text-sm font-semibold text-[#E2E8F0] hover:border-[#60A5FA]"
+          >
+            Muat ulang data
+          </button>
+        </div>
+
+        <div role="tablist" aria-label="Bagian dashboard admin" className="mt-6 flex flex-wrap gap-2">
+          {TABS.map((tab) => {
+            const active = activeTab === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  setActiveTab(tab.key);
+                  setError('');
+                  setSuccess('');
+                }}
+                className={`min-h-[44px] rounded-full border px-5 text-sm font-bold transition-all ${
+                  active
+                    ? 'border-[#FACC15] bg-[#FACC15] text-[#091229]'
+                    : 'border-[#223354] bg-[#0D1528] text-[#CBD5E1] hover:border-[#60A5FA] hover:text-white'
+                }`}
+              >
+                {tab.label}
+                {tab.key === 'reports' && summary.pending_reports > 0 && (
+                  <span className="ml-2 rounded-full bg-[#DC2626] px-2 py-0.5 font-mono text-xs text-white">
+                    {summary.pending_reports}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-5 space-y-3">
+          <ErrorBanner message={error} />
+          <SuccessBanner message={success} />
+        </div>
+
+        {activeTab === 'overview' && (
+          <div className="mt-6 space-y-6">
+            {statsLoading ? (
+              <LoadingState message="Memuat statistik aktivitas platform..." />
+            ) : (
+              <>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {[
+                    { label: 'Total Pengguna', value: summary.total_users ?? 0, sub: `${summary.active_users ?? 0} terverifikasi aktif`, cardClass: 'bg-[#DBEAFE] text-[#091229] border-transparent', subClass: 'text-[#1D4ED8]' },
+                    { label: 'Pengguna Online', value: summary.online_users ?? 0, sub: `${summary.in_call_users ?? 0} sedang panggilan`, cardClass: 'bg-[#1D4ED8] text-white border-transparent', subClass: 'text-[#DBEAFE]' },
+                    { label: 'Total Sesi Video', value: summary.total_sessions ?? 0, sub: `${summary.active_sessions ?? 0} sesi berlangsung`, cardClass: 'bg-[#0D1528] text-[#F8FAFC] border-[#223354]', subClass: 'text-[#93C5FD]' },
+                    { label: 'Laporan & Diblokir', value: summary.total_reports ?? 0, sub: `${summary.pending_reports ?? 0} menunggu | ${summary.restricted_users ?? 0} dibatasi`, cardClass: 'bg-[#FACC15] text-[#091229] border-transparent', subClass: 'text-[#1E293B]' },
+                  ].map((card) => (
+                    <div key={card.label} className={`rounded-[24px] border p-5 ${card.cardClass}`}>
+                      <p className="text-xs font-bold uppercase tracking-wide opacity-80">{card.label}</p>
+                      <p className="mt-2 font-mono text-3xl font-extrabold">{card.value}</p>
+                      <p className={`mt-1 text-xs font-semibold ${card.subClass}`}>{card.sub}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="grid gap-6 lg:grid-cols-2">
+                  <section className="rounded-2xl border border-[#1E2C47] bg-[#0E1525] p-5">
+                    <h2 className="text-base font-semibold text-[#F1F5F9]">Distribusi Pengguna Berdasarkan Negara</h2>
+                    <div className="mt-4 space-y-2.5">
+                      {(stats?.users_by_country || []).length === 0 ? (
+                        <EmptyState title="Belum ada data negara" description="Distribusi negara akan muncul setelah pengguna mengatur lokasi profil." />
+                      ) : (
+                        stats.users_by_country.map((row) => (
+                          <div key={row.id} className="flex items-center justify-between rounded-lg border border-[#1A2640] bg-[#0A101D] px-3.5 py-2.5 text-sm">
+                            <span className="text-[#E2E8F0]">
+                              <span className="mr-2 font-mono text-xs text-[#60A5FA]">{row.code}</span>
+                              {row.name}
+                            </span>
+                            <span className="font-mono font-semibold text-[#F8FAFC]">{row.users_count}</span>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </section>
+
+                  <section className="rounded-2xl border border-[#1E2C47] bg-[#0E1525] p-5">
+                    <h2 className="text-base font-semibold text-[#F1F5F9]">Sesi Video Berdasarkan Cakupan Wilayah</h2>
+                    <div className="mt-4 space-y-2.5">
+                      {['city', 'province', 'country', 'global'].map((scopeKey) => (
+                        <div key={scopeKey} className="flex items-center justify-between rounded-lg border border-[#1A2640] bg-[#0A101D] px-3.5 py-2.5 text-sm">
+                          <span className="capitalize text-[#E2E8F0]">{scopeKey}</span>
+                          <span className="font-mono font-semibold text-[#93C5FD]">
+                            {stats?.sessions_by_scope?.[scopeKey] ?? 0} sesi
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+
+        {activeTab === 'reports' && (
+          <div className="mt-6 space-y-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <label htmlFor="filter-report-status" className="text-sm text-[#94A3B8]">
+                Filter status:
+              </label>
+              <select
+                id="filter-report-status"
+                value={reportStatusFilter}
+                onChange={(e) => setReportStatusFilter(e.target.value)}
+                className="min-h-[44px] rounded-lg border border-[#26385C] bg-[#0E1525] px-3 text-sm text-[#F1F5F9]"
+              >
+                <option value="">Semua status</option>
+                <option value="pending">Pending</option>
+                <option value="reviewing">Reviewing</option>
+                <option value="resolved">Resolved</option>
+                <option value="dismissed">Dismissed</option>
+              </select>
+            </div>
+
+            {reportsLoading ? (
+              <LoadingState message="Memuat antrean laporan..." />
+            ) : reportsData.data.length === 0 ? (
+              <EmptyState title="Tidak ada laporan pada filter ini" description="Semua laporan pada kategori ini telah ditangani." />
+            ) : (
+              <div className="overflow-x-auto rounded-2xl border border-[#1E2C47] bg-[#0E1525]">
+                <table className="w-full min-w-[700px] text-left text-sm">
+                  <thead className="border-b border-[#1A2640] bg-[#0A101D] text-xs uppercase text-[#94A3B8]">
+                    <tr>
+                      <th className="px-4 py-3">Terlapor</th>
+                      <th className="px-4 py-3">Pelapor</th>
+                      <th className="px-4 py-3">Kategori</th>
+                      <th className="px-4 py-3">Status</th>
+                      <th className="px-4 py-3">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#1A2640]">
+                    {reportsData.data.map((rep) => (
+                      <tr key={rep.id}>
+                        <td className="px-4 py-3">
+                          <p className="font-medium text-[#F1F5F9]">@{rep.reported_user?.username}</p>
+                          <p className="text-xs text-[#94A3B8]">{rep.reported_user?.account_status}</p>
+                        </td>
+                        <td className="px-4 py-3 text-[#CBD5E1]">@{rep.reporter?.username}</td>
+                        <td className="px-4 py-3 text-[#FCD34D]">{rep.reason}</td>
+                        <td className="px-4 py-3">
+                          <span className="rounded bg-[#16274A] px-2 py-1 text-xs text-[#93C5FD]">{rep.status}</span>
+                        </td>
+                        <td className="px-4 py-3">
+                          <button
+                            type="button"
+                            onClick={() => handleOpenReport(rep)}
+                            className="min-h-[40px] rounded-lg bg-[#2563EB] px-3 text-xs font-semibold text-white hover:bg-[#1D4ED8]"
+                          >
+                            Tinjau & Tindak
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+
+        {activeTab === 'users' && (
+          <div className="mt-6 space-y-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <label htmlFor="admin-user-search" className="sr-only">
+                Cari pengguna
+              </label>
+              <input
+                id="admin-user-search"
+                type="search"
+                value={userSearch}
+                onChange={(e) => setUserSearch(e.target.value)}
+                placeholder="Cari nama, username, atau email..."
+                className="min-h-[44px] w-full max-w-xs rounded-full border border-[#263B63] bg-[#0D1528] px-4 text-sm text-[#F8FAFC] placeholder-[#94A3B8]"
+              />
+              <select
+                aria-label="Filter status akun"
+                value={userStatusFilter}
+                onChange={(e) => setUserStatusFilter(e.target.value)}
+                className="min-h-[44px] rounded-lg border border-[#26385C] bg-[#0E1525] px-3 text-sm text-[#F1F5F9]"
+              >
+                <option value="">Semua status akun</option>
+                <option value="active">Active</option>
+                <option value="suspended">Suspended</option>
+                <option value="banned">Banned</option>
+              </select>
+              <button
+                type="button"
+                onClick={loadUsers}
+                className="min-h-[44px] rounded-lg bg-[#2563EB] px-4 text-sm font-semibold text-white hover:bg-[#1D4ED8]"
+              >
+                Cari
+              </button>
+            </div>
+
+            {usersLoading ? (
+              <LoadingState message="Memuat daftar pengguna..." />
+            ) : usersData.data.length === 0 ? (
+              <EmptyState title="Tidak ada pengguna ditemukan" description="Ubah kata kunci pencarian atau filter status." />
+            ) : (
+              <div className="overflow-x-auto rounded-2xl border border-[#1E2C47] bg-[#0E1525]">
+                <table className="w-full min-w-[760px] text-left text-sm">
+                  <thead className="border-b border-[#1A2640] bg-[#0A101D] text-xs uppercase text-[#94A3B8]">
+                    <tr>
+                      <th className="px-4 py-3">Pengguna</th>
+                      <th className="px-4 py-3">Wilayah</th>
+                      <th className="px-4 py-3">Peran</th>
+                      <th className="px-4 py-3">Status</th>
+                      <th className="px-4 py-3">Laporan</th>
+                      <th className="px-4 py-3">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#1A2640]">
+                    {usersData.data.map((u) => (
+                      <tr key={u.id}>
+                        <td className="px-4 py-3">
+                          <p className="font-medium text-[#F1F5F9]">{u.name} (@{u.username})</p>
+                          <p className="text-xs text-[#94A3B8]">{u.email}</p>
+                        </td>
+                        <td className="px-4 py-3 text-xs text-[#CBD5E1]">
+                          {[u.profile?.city?.name, u.profile?.province?.name, u.profile?.country?.name].filter(Boolean).join(', ') || '-'}
+                        </td>
+                        <td className="px-4 py-3 text-xs uppercase text-[#93C5FD]">{u.role}</td>
+                        <td className="px-4 py-3">
+                          <span
+                            className={`rounded px-2 py-1 text-xs font-medium ${
+                              u.account_status === 'active'
+                                ? 'bg-[#0B2620] text-[#6EE7B7]'
+                                : u.account_status === 'suspended'
+                                ? 'bg-[#291B0A] text-[#FCD34D]'
+                                : 'bg-[#2B1117] text-[#FCA5A5]'
+                            }`}
+                          >
+                            {u.account_status}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 font-mono text-xs text-[#CBD5E1]">{u.reports_received_count ?? 0}</td>
+                        <td className="px-4 py-3">
+                          {u.role !== 'admin' ? (
+                            <button
+                              type="button"
+                              onClick={() => handleOpenUserStatus(u)}
+                              className="min-h-[40px] rounded-lg border border-[#26385C] px-3 text-xs font-medium text-[#E2E8F0] hover:border-[#3B82F6]"
+                            >
+                              Ubah Status
+                            </button>
+                          ) : (
+                            <span className="text-xs text-[#94A3B8]">Admin</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+
+        {activeTab === 'regions' && (
+          <div className="mt-6">
+            {regionsLoading ? (
+              <LoadingState message="Memuat master wilayah..." />
+            ) : (
+              <div className="grid gap-6 lg:grid-cols-3">
+                <section className="rounded-2xl border border-[#1E2C47] bg-[#0E1525] p-5">
+                  <h2 className="text-base font-semibold text-[#F1F5F9]">Negara ({countries.length})</h2>
+                  <form onSubmit={handleAddCountry} className="mt-3 flex gap-2">
+                    <input
+                      type="text"
+                      required
+                      maxLength={2}
+                      value={newCountry.code}
+                      onChange={(e) => setNewCountry((p) => ({ ...p, code: e.target.value.toUpperCase() }))}
+                      placeholder="ID"
+                      aria-label="Kode ISO negara"
+                      className="min-h-[44px] w-16 rounded-lg border border-[#26385C] bg-[#0A101D] px-2.5 text-center font-mono text-sm uppercase text-[#F1F5F9]"
+                    />
+                    <input
+                      type="text"
+                      required
+                      value={newCountry.name}
+                      onChange={(e) => setNewCountry((p) => ({ ...p, name: e.target.value }))}
+                      placeholder="Nama negara"
+                      aria-label="Nama negara"
+                      className="min-h-[44px] flex-1 rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9]"
+                    />
+                    <button type="submit" className="min-h-[44px] rounded-lg bg-[#2563EB] px-3 text-xs font-semibold text-white">
+                      Tambah
+                    </button>
+                  </form>
+                  <div className="mt-4 max-h-96 space-y-1.5 overflow-y-auto">
+                    {countries.map((c) => (
+                      <div
+                        key={c.id}
+                        className={`flex items-center justify-between rounded-lg border px-3 py-2 text-sm ${
+                          String(c.id) === selectedCountryId
+                            ? 'border-[#2563EB] bg-[#16274A] text-white'
+                            : 'border-[#1A2640] bg-[#0A101D] text-[#CBD5E1]'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setSelectedCountryId(String(c.id))}
+                          className="flex-1 text-left"
+                        >
+                          <span className="mr-2 font-mono text-xs text-[#60A5FA]">{c.code}</span>
+                          {c.name}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteRegion('country', c.id)}
+                          className="ml-2 text-xs text-[#F87171] hover:underline"
+                        >
+                          Hapus
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="rounded-2xl border border-[#1E2C47] bg-[#0E1525] p-5">
+                  <h2 className="text-base font-semibold text-[#F1F5F9]">Provinsi ({provinces.length})</h2>
+                  <form onSubmit={handleAddProvince} className="mt-3 flex gap-2">
+                    <input
+                      type="text"
+                      required
+                      value={newProvince.name}
+                      onChange={(e) => setNewProvince((p) => ({ ...p, name: e.target.value }))}
+                      placeholder="Nama provinsi baru"
+                      aria-label="Nama provinsi"
+                      className="min-h-[44px] flex-1 rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9]"
+                    />
+                    <button
+                      type="submit"
+                      disabled={!selectedCountryId}
+                      className="min-h-[44px] rounded-lg bg-[#2563EB] px-3 text-xs font-semibold text-white disabled:opacity-50"
+                    >
+                      Tambah
+                    </button>
+                  </form>
+                  <div className="mt-4 max-h-96 space-y-1.5 overflow-y-auto">
+                    {provinces.map((p) => (
+                      <div
+                        key={p.id}
+                        className={`flex items-center justify-between rounded-lg border px-3 py-2 text-sm ${
+                          String(p.id) === selectedProvinceId
+                            ? 'border-[#2563EB] bg-[#16274A] text-white'
+                            : 'border-[#1A2640] bg-[#0A101D] text-[#CBD5E1]'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProvinceId(String(p.id))}
+                          className="flex-1 text-left"
+                        >
+                          {p.name}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteRegion('province', p.id)}
+                          className="ml-2 text-xs text-[#F87171] hover:underline"
+                        >
+                          Hapus
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="rounded-2xl border border-[#1E2C47] bg-[#0E1525] p-5">
+                  <h2 className="text-base font-semibold text-[#F1F5F9]">Kabupaten / Kota ({cities.length})</h2>
+                  <form onSubmit={handleAddCity} className="mt-3 flex gap-2">
+                    <select
+                      aria-label="Tipe wilayah"
+                      value={newCity.type}
+                      onChange={(e) => setNewCity((p) => ({ ...p, type: e.target.value }))}
+                      className="min-h-[44px] rounded-lg border border-[#26385C] bg-[#0A101D] px-2 text-xs text-[#F1F5F9]"
+                    >
+                      <option value="kota">Kota</option>
+                      <option value="kabupaten">Kab</option>
+                      <option value="city">City</option>
+                    </select>
+                    <input
+                      type="text"
+                      required
+                      value={newCity.name}
+                      onChange={(e) => setNewCity((p) => ({ ...p, name: e.target.value }))}
+                      placeholder="Nama kab/kota"
+                      aria-label="Nama kabupaten atau kota"
+                      className="min-h-[44px] flex-1 rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9]"
+                    />
+                    <button
+                      type="submit"
+                      disabled={!selectedProvinceId}
+                      className="min-h-[44px] rounded-lg bg-[#2563EB] px-3 text-xs font-semibold text-white disabled:opacity-50"
+                    >
+                      Tambah
+                    </button>
+                  </form>
+                  <div className="mt-4 max-h-96 space-y-1.5 overflow-y-auto">
+                    {cities.map((city) => (
+                      <div
+                        key={city.id}
+                        className="flex items-center justify-between rounded-lg border border-[#1A2640] bg-[#0A101D] px-3 py-2 text-sm text-[#CBD5E1]"
+                      >
+                        <span>{city.name}</span>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteRegion('city', city.id)}
+                          className="ml-2 text-xs text-[#F87171] hover:underline"
+                        >
+                          Hapus
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      <Modal
+        open={Boolean(statusModalUser)}
+        onClose={() => setStatusModalUser(null)}
+        title={`Atur Status Akun: @${statusModalUser?.username || ''}`}
+        description="Suspend atau Ban akan memutus sesi aktif pengguna seketika."
+      >
+        <form onSubmit={handleSaveUserStatus} className="space-y-4">
+          <div>
+            <label htmlFor="admin-status-select" className="block text-sm font-medium text-[#E2E8F0]">
+              Status Akun
+            </label>
+            <select
+              id="admin-status-select"
+              value={statusForm.account_status}
+              onChange={(e) => setStatusForm((p) => ({ ...p, account_status: e.target.value }))}
+              className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9]"
+            >
+              <option value="active">Active (Aktifkan kembali)</option>
+              <option value="suspended">Suspended (Tangguhkan sementara)</option>
+              <option value="banned">Banned (Blokir permanen)</option>
+            </select>
+          </div>
+          {statusForm.account_status === 'suspended' && (
+            <div>
+              <label htmlFor="admin-suspend-until" className="block text-sm font-medium text-[#E2E8F0]">
+                Ditangguhkan Hingga
+              </label>
+              <input
+                id="admin-suspend-until"
+                type="datetime-local"
+                required
+                value={statusForm.suspended_until}
+                onChange={(e) => setStatusForm((p) => ({ ...p, suspended_until: e.target.value }))}
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9]"
+              />
+            </div>
+          )}
+          {statusForm.account_status !== 'active' && (
+            <div>
+              <label htmlFor="admin-ban-reason" className="block text-sm font-medium text-[#E2E8F0]">
+                Alasan Moderasi
+              </label>
+              <textarea
+                id="admin-ban-reason"
+                rows={3}
+                required
+                value={statusForm.ban_reason}
+                onChange={(e) => setStatusForm((p) => ({ ...p, ban_reason: e.target.value }))}
+                className="mt-1.5 w-full rounded-lg border border-[#26385C] bg-[#0A101D] p-3 text-sm text-[#F1F5F9]"
+              />
+            </div>
+          )}
+          <div className="flex justify-end gap-2">
+            <button type="button" onClick={() => setStatusModalUser(null)} className="min-h-[44px] rounded-lg border border-[#26385C] px-4 text-sm text-[#CBD5E1]">
+              Batal
+            </button>
+            <button type="submit" className="min-h-[44px] rounded-lg bg-[#2563EB] px-5 text-sm font-semibold text-white hover:bg-[#1D4ED8]">
+              Simpan Status
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      <Modal
+        open={Boolean(reviewReport)}
+        onClose={() => setReviewReport(null)}
+        title={`Tinjau Laporan #${reviewReport?.id || ''}`}
+        description={`Terlapor: @${reviewReport?.reported_user?.username || ''} | Alasan: ${reviewReport?.reason || ''}`}
+        maxWidth="max-w-2xl"
+      >
+        {reviewReport && (
+          <div className="space-y-4">
+            <div className="rounded-xl border border-[#1A2640] bg-[#0A101D] p-3.5 text-sm text-[#CBD5E1]">
+              <p className="text-xs font-semibold uppercase text-[#94A3B8]">Deskripsi Pelapor</p>
+              <p className="mt-1">{reviewReport.description || 'Tidak ada catatan tambahan.'}</p>
+            </div>
+
+            {reviewReport.video_session?.messages?.length > 0 && (
+              <div className="max-h-40 overflow-y-auto rounded-xl border border-[#1A2640] bg-[#0A101D] p-3.5 text-xs">
+                <p className="mb-2 font-semibold uppercase text-[#94A3B8]">Log Pesan Teks Sesi</p>
+                <div className="space-y-1.5">
+                  {reviewReport.video_session.messages.map((m) => (
+                    <p key={m.id} className={m.is_flagged ? 'text-[#FCA5A5]' : 'text-[#CBD5E1]'}>
+                      <span className="font-semibold">@{m.sender?.username}:</span> {m.message}{' '}
+                      {m.is_flagged && <span className="rounded bg-[#7F1D1D] px-1 text-[10px] text-white">flagged</span>}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmitReview} className="space-y-4">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="rev-status" className="block text-sm font-medium text-[#E2E8F0]">
+                    Status Laporan
+                  </label>
+                  <select
+                    id="rev-status"
+                    value={reviewForm.status}
+                    onChange={(e) => setReviewForm((p) => ({ ...p, status: e.target.value }))}
+                    className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9]"
+                  >
+                    <option value="reviewing">Reviewing</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="dismissed">Dismissed</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="rev-action" className="block text-sm font-medium text-[#E2E8F0]">
+                    Tindakan ke Akun Terlapor
+                  </label>
+                  <select
+                    id="rev-action"
+                    value={reviewForm.action_taken}
+                    onChange={(e) => setReviewForm((p) => ({ ...p, action_taken: e.target.value }))}
+                    className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9]"
+                  >
+                    <option value="none">Tidak ada tindakan</option>
+                    <option value="warning">Peringatan tercatat</option>
+                    <option value="suspended">Suspend akun</option>
+                    <option value="banned">Ban permanen</option>
+                  </select>
+                </div>
+              </div>
+
+              {reviewForm.action_taken === 'suspended' && (
+                <div>
+                  <label htmlFor="rev-until" className="block text-sm font-medium text-[#E2E8F0]">
+                    Suspend Hingga
+                  </label>
+                  <input
+                    id="rev-until"
+                    type="datetime-local"
+                    required
+                    value={reviewForm.suspended_until}
+                    onChange={(e) => setReviewForm((p) => ({ ...p, suspended_until: e.target.value }))}
+                    className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9]"
+                  />
+                </div>
+              )}
+
+              <div>
+                <label htmlFor="rev-notes" className="block text-sm font-medium text-[#E2E8F0]">
+                  Catatan Moderator
+                </label>
+                <textarea
+                  id="rev-notes"
+                  rows={2}
+                  value={reviewForm.moderator_notes}
+                  onChange={(e) => setReviewForm((p) => ({ ...p, moderator_notes: e.target.value }))}
+                  className="mt-1.5 w-full rounded-lg border border-[#26385C] bg-[#0A101D] p-3 text-sm text-[#F1F5F9]"
+                />
+              </div>
+
+              <div className="flex justify-end gap-2">
+                <button type="button" onClick={() => setReviewReport(null)} className="min-h-[44px] rounded-lg border border-[#26385C] px-4 text-sm text-[#CBD5E1]">
+                  Batal
+                </button>
+                <button type="submit" className="min-h-[44px] rounded-lg bg-[#2563EB] px-5 text-sm font-semibold text-white hover:bg-[#1D4ED8]">
+                  Simpan Keputusan
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
+      </Modal>
+    </AppShell>
+  );
+}

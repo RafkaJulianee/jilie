@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif-accent: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root,
+html.dark {
+  color-scheme: dark;
+  --jilie-bg: #070C18;
+  --jilie-surface: #0D1528;
+  --jilie-surface-alt: #080E1C;
+  --jilie-surface-hover: #14223D;
+  --jilie-header-bg: rgba(7, 12, 24, 0.92);
+  --jilie-footer-bg: #060A14;
+  --jilie-border: #223354;
+  --jilie-border-strong: #2B426E;
+  --jilie-text: #F8FAFC;
+  --jilie-text-secondary: #CBD5E1;
+  --jilie-text-muted: #94A3B8;
+  --jilie-accent-text: #60A5FA;
+  --jilie-gold-text: #FACC15;
+  --jilie-accent-soft-bg: #16274A;
+  --jilie-accent-soft-text: #93C5FD;
+  --jilie-error-bg: #2B1117;
+  --jilie-error-border: #7F1D1D;
+  --jilie-error-text: #FECACA;
+  --jilie-success-bg: #0B2620;
+  --jilie-success-border: #065F46;
+  --jilie-success-text: #A7F3D0;
+  --jilie-warn-bg: #291B0A;
+  --jilie-warn-border: #92400E;
+  --jilie-warn-text: #FCD34D;
+  --jilie-stamp-bg: #0D1528;
+  --jilie-stamp-stroke: #2B426E;
+  --jilie-stamp-text: #93C5FD;
+  --jilie-bubble-partner-bg: #142038;
+}
+
+html.light {
+  color-scheme: light;
+  --jilie-bg: #F4F7FE;
+  --jilie-surface: #FFFFFF;
+  --jilie-surface-alt: #EAF1FC;
+  --jilie-surface-hover: #DBEAFE;
+  --jilie-header-bg: rgba(255, 255, 255, 0.92);
+  --jilie-footer-bg: #E8EFFC;
+  --jilie-border: #CBD8EE;
+  --jilie-border-strong: #94B4E8;
+  --jilie-text: #091229;
+  --jilie-text-secondary: #334155;
+  --jilie-text-muted: #475569;
+  --jilie-accent-text: #1D4ED8;
+  --jilie-gold-text: #B45309;
+  --jilie-accent-soft-bg: #DBEAFE;
+  --jilie-accent-soft-text: #1E3A8A;
+  --jilie-error-bg: #FEF2F2;
+  --jilie-error-border: #FCA5A5;
+  --jilie-error-text: #991B1B;
+  --jilie-success-bg: #ECFDF5;
+  --jilie-success-border: #6EE7B7;
+  --jilie-success-text: #065F46;
+  --jilie-warn-bg: #FFFBEB;
+  --jilie-warn-border: #F59E0B;
+  --jilie-warn-text: #92400E;
+  --jilie-stamp-bg: #FFFFFF;
+  --jilie-stamp-stroke: #94B4E8;
+  --jilie-stamp-text: #1D4ED8;
+  --jilie-bubble-partner-bg: #EAF1FC;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--jilie-bg);
+    color: var(--jilie-text);
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    overflow-x: clip;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+  }
+}
+
+.font-serif-accent {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-weight: 400;
+}
+
+@keyframes jilie-radar-pulse {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+}
+
+@keyframes jilie-skip-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes jilie-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jilie-stage-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-jilie-radar {
+  animation: jilie-radar-pulse 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-jilie-radar-delay {
+  animation: jilie-radar-pulse 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.65s infinite;
+}
+
+.animate-jilie-sweep {
+  animation: jilie-skip-sweep 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-jilie-orbit {
+  animation: jilie-orbit-spin 2.2s linear infinite;
+}
+
+.animate-jilie-stage-enter {
+  animation: jilie-stage-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
