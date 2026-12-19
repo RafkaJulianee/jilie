@@ -22,6 +22,7 @@ import {
   PlayIcon,
   SendIcon,
   ShieldIcon,
+  SlidersIcon,
   StopIcon,
   VideoIcon,
   VideoOffIcon,
@@ -65,7 +66,6 @@ export function VideoChatPage() {
   const remoteVideoRef = useRef(null);
   const chatScrollRef = useRef(null);
   const pipContainerRef = useRef(null);
-  const layoutMenuRef = useRef(null);
 
   const eligibility = user?.video_chat_eligibility || { eligible: false, checks: {} };
   const realtimeEngine = useVideoChatEngine({
@@ -95,7 +95,6 @@ export function VideoChatPage() {
     const saved = localStorage.getItem(STORAGE_PIP_CORNER_KEY);
     return PIP_CORNER_CLASSES[saved] ? saved : 'bottom-right';
   });
-  const [layoutMenuOpen, setLayoutMenuOpen] = useState(false);
   const [micMuted, setMicMuted] = useState(false);
   const [camOff, setCamOff] = useState(false);
   const [mediaError, setMediaError] = useState('');
@@ -218,24 +217,6 @@ export function VideoChatPage() {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [deviceMenuTab]);
-
-  useEffect(() => {
-    if (!layoutMenuOpen) return undefined;
-    const handlePointerDown = (event) => {
-      if (layoutMenuRef.current && !layoutMenuRef.current.contains(event.target)) {
-        setLayoutMenuOpen(false);
-      }
-    };
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') setLayoutMenuOpen(false);
-    };
-    document.addEventListener('mousedown', handlePointerDown);
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [layoutMenuOpen]);
 
   const stopLocalMedia = useCallback(() => {
     setLocalStream((prev) => {
@@ -986,8 +967,8 @@ export function VideoChatPage() {
               {deviceMenuTab && (
                 <div
                   role="dialog"
-                  aria-label="Pilih perangkat kamera dan mikrofon"
-                  className={`absolute z-40 w-[min(19rem,calc(100vw-2rem))] rounded-2xl border border-[#26385C] bg-[#0B1222]/96 p-3 shadow-2xl backdrop-blur-md ${
+                  aria-label="Pengaturan kamera, mikrofon, dan posisi"
+                  className={`absolute z-40 w-[min(19.5rem,calc(100vw-2rem))] rounded-2xl border border-[#26385C] bg-[#0B1222]/96 p-3 shadow-2xl backdrop-blur-md ${
                     layoutMode === 'pip'
                       ? `${pipCorner.startsWith('bottom') ? 'bottom-full mb-2' : 'top-full mt-2'} ${
                           pipCorner.endsWith('left') ? 'left-0' : 'right-0'
@@ -995,132 +976,230 @@ export function VideoChatPage() {
                       : 'right-2.5 top-13 sm:right-3 sm:top-14'
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 border-b border-[#1D2B47] pb-2.5">
+                  <div className="grid grid-cols-3 gap-1 border-b border-[#1D2B47] pb-2.5">
                     <button
                       type="button"
                       onClick={() => setDeviceMenuTab('video')}
-                      className={`inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-colors ${
+                      className={`inline-flex min-h-[36px] items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold transition-colors ${
                         deviceMenuTab === 'video'
                           ? 'bg-[#2563EB] text-white'
                           : 'bg-[#121D34] text-[#CBD5E1] hover:bg-[#192846]'
                       }`}
                     >
                       <VideoIcon className="h-3.5 w-3.5" />
-                      <span>Kamera ({videoDevices.length})</span>
+                      <span>Kamera</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setDeviceMenuTab('audio')}
-                      className={`inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-colors ${
+                      className={`inline-flex min-h-[36px] items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold transition-colors ${
                         deviceMenuTab === 'audio'
                           ? 'bg-[#2563EB] text-white'
                           : 'bg-[#121D34] text-[#CBD5E1] hover:bg-[#192846]'
                       }`}
                     >
                       <MicIcon className="h-3.5 w-3.5" />
-                      <span>Mikrofon ({audioDevices.length})</span>
+                      <span>Mic</span>
                     </button>
-                  </div>
-
-                  <div className="mt-2 max-h-52 space-y-1 overflow-y-auto pr-0.5">
-                    {!localStream && !videoDevices.some((d) => d.label) && !audioDevices.some((d) => d.label) ? (
-                      <div className="space-y-2 px-1 py-2 text-center">
-                        <p className="text-xs text-[#94A3B8]">
-                          Izinkan akses kamera & mikrofon dulu agar browser menampilkan nama perangkat (misal Integrated Camera / OBS).
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() => acquireLocalMedia({ forceNew: true })}
-                          className="min-h-[40px] w-full rounded-lg bg-[#2563EB] px-3 text-xs font-semibold text-white hover:bg-[#1D4ED8]"
-                        >
-                          Aktifkan Preview & Muat Perangkat
-                        </button>
-                      </div>
-                    ) : deviceMenuTab === 'video' ? (
-                      videoDevices.length === 0 ? (
-                        <p className="px-2 py-3 text-xs text-[#94A3B8]">
-                          Belum ada daftar kamera. Klik Start atau muat ulang perangkat setelah memberi izin browser.
-                        </p>
-                      ) : (
-                        videoDevices.map((device, index) => {
-                          const isSelected = device.deviceId === selectedVideoId;
-                          const label = device.label || `Kamera ${index + 1}`;
-                          return (
-                            <button
-                              key={device.deviceId || index}
-                              type="button"
-                              disabled={switchingDevice}
-                              onClick={() => handleSelectVideoDevice(device.deviceId)}
-                              className={`flex min-h-[40px] w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left text-xs transition-colors disabled:opacity-60 ${
-                                isSelected
-                                  ? 'border-[#2563EB] bg-[#16274A] font-semibold text-white'
-                                  : 'border-transparent bg-[#0E1628] text-[#CBD5E1] hover:border-[#26385C] hover:bg-[#142038]'
-                              }`}
-                            >
-                              <span className="truncate">{label}</span>
-                              {isSelected && (
-                                <span className="shrink-0 rounded bg-[#2563EB] px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                                  Aktif
-                                </span>
-                              )}
-                            </button>
-                          );
-                        })
-                      )
-                    ) : audioDevices.length === 0 ? (
-                      <p className="px-2 py-3 text-xs text-[#94A3B8]">
-                        Belum ada daftar mikrofon. Beri izin mikrofon di browser lalu muat ulang perangkat.
-                      </p>
-                    ) : (
-                      audioDevices.map((device, index) => {
-                        const isSelected = device.deviceId === selectedAudioId;
-                        const label = device.label || `Mikrofon ${index + 1}`;
-                        return (
-                          <button
-                            key={device.deviceId || index}
-                            type="button"
-                            disabled={switchingDevice}
-                            onClick={() => handleSelectAudioDevice(device.deviceId)}
-                            className={`flex min-h-[40px] w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left text-xs transition-colors disabled:opacity-60 ${
-                              isSelected
-                                ? 'border-[#2563EB] bg-[#16274A] font-semibold text-white'
-                                : 'border-transparent bg-[#0E1628] text-[#CBD5E1] hover:border-[#26385C] hover:bg-[#142038]'
-                            }`}
-                          >
-                            <span className="truncate">{label}</span>
-                            {isSelected && (
-                              <span className="shrink-0 rounded bg-[#2563EB] px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                                Aktif
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })
-                    )}
-                  </div>
-
-                  <div className="mt-2 flex items-center justify-between gap-2 border-t border-[#1D2B47] pt-2">
                     <button
                       type="button"
-                      onClick={handleToggleMirrorCamera}
-                      aria-pressed={mirrorCamera}
-                      className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border px-2 text-[11px] font-semibold transition-colors ${
-                        mirrorCamera
-                          ? 'border-[#FACC15] bg-[#FACC15]/15 text-[#FACC15]'
-                          : 'border-[#26385C] bg-[#0E1628] text-[#CBD5E1] hover:border-[#60A5FA]'
+                      onClick={() => setDeviceMenuTab('layout')}
+                      className={`inline-flex min-h-[36px] items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold transition-colors ${
+                        deviceMenuTab === 'layout'
+                          ? 'bg-[#2563EB] text-white'
+                          : 'bg-[#121D34] text-[#CBD5E1] hover:bg-[#192846]'
                       }`}
                     >
-                      <FlipHorizontalIcon className="h-3.5 w-3.5" />
-                      <span>{mirrorCamera ? 'Mirror: Aktif' : 'Mirror: Normal'}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => refreshMediaDevices()}
-                      className="min-h-[32px] rounded px-2 py-1 text-[11px] font-medium text-[#60A5FA] hover:bg-[#152442]"
-                    >
-                      {switchingDevice ? 'Mengganti...' : 'Muat ulang'}
+                      <LayoutIcon className="h-3.5 w-3.5" />
+                      <span>Posisi</span>
                     </button>
                   </div>
+
+                  {deviceMenuTab === 'layout' ? (
+                    <div className="mt-2.5 space-y-3">
+                      <div>
+                        <p className="text-[11px] font-bold uppercase tracking-wide text-[#94A3B8]">
+                          Tata Letak Video
+                        </p>
+                        <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+                          {[
+                            { key: 'side_by_side', label: 'Sejajar' },
+                            { key: 'stacked', label: 'Atas-Bawah' },
+                            { key: 'pip', label: 'PiP' },
+                          ].map((opt) => (
+                            <button
+                              key={opt.key}
+                              type="button"
+                              onClick={() => handleSelectLayoutMode(opt.key)}
+                              className={`min-h-[38px] rounded-lg border px-2 text-xs font-bold transition-colors ${
+                                layoutMode === opt.key
+                                  ? 'border-[#FACC15] bg-[#FACC15] text-[#091229]'
+                                  : 'border-[#223354] bg-[#0E1628] text-[#CBD5E1] hover:border-[#3B82F6]'
+                              }`}
+                            >
+                              {opt.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <p className="text-[11px] font-bold uppercase tracking-wide text-[#94A3B8]">
+                          Posisi Kamera Anda
+                        </p>
+                        {layoutMode === 'pip' ? (
+                          <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+                            {[
+                              { key: 'top-left', label: 'Kiri Atas' },
+                              { key: 'top-right', label: 'Kanan Atas' },
+                              { key: 'bottom-left', label: 'Kiri Bawah' },
+                              { key: 'bottom-right', label: 'Kanan Bawah' },
+                            ].map((corner) => (
+                              <button
+                                key={corner.key}
+                                type="button"
+                                onClick={() => handleSelectPipCorner(corner.key)}
+                                className={`min-h-[38px] rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
+                                  pipCorner === corner.key
+                                    ? 'border-[#2563EB] bg-[#16274A] text-white'
+                                    : 'border-[#223354] bg-[#0E1628] text-[#CBD5E1] hover:border-[#3B82F6]'
+                                }`}
+                              >
+                                {corner.label}
+                              </button>
+                            ))}
+                          </div>
+                        ) : (
+                          <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => handleToggleSelfPosition(false)}
+                              className={`min-h-[38px] rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
+                                !selfFirst
+                                  ? 'border-[#2563EB] bg-[#16274A] text-white'
+                                  : 'border-[#223354] bg-[#0E1628] text-[#CBD5E1] hover:border-[#3B82F6]'
+                              }`}
+                            >
+                              {layoutMode === 'stacked' ? 'Bawah' : 'Kanan / Bawah'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleToggleSelfPosition(true)}
+                              className={`min-h-[38px] rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
+                                selfFirst
+                                  ? 'border-[#2563EB] bg-[#16274A] text-white'
+                                  : 'border-[#223354] bg-[#0E1628] text-[#CBD5E1] hover:border-[#3B82F6]'
+                              }`}
+                            >
+                              {layoutMode === 'stacked' ? 'Atas' : 'Kiri / Atas'}
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="mt-2 max-h-52 space-y-1 overflow-y-auto pr-0.5">
+                        {!localStream && !videoDevices.some((d) => d.label) && !audioDevices.some((d) => d.label) ? (
+                          <div className="space-y-2 px-1 py-2 text-center">
+                            <p className="text-xs text-[#94A3B8]">
+                              Izinkan akses kamera & mikrofon dulu agar browser menampilkan nama perangkat (misal Integrated Camera / OBS).
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => acquireLocalMedia({ forceNew: true })}
+                              className="min-h-[40px] w-full rounded-lg bg-[#2563EB] px-3 text-xs font-semibold text-white hover:bg-[#1D4ED8]"
+                            >
+                              Aktifkan Preview & Muat Perangkat
+                            </button>
+                          </div>
+                        ) : deviceMenuTab === 'video' ? (
+                          videoDevices.length === 0 ? (
+                            <p className="px-2 py-3 text-xs text-[#94A3B8]">
+                              Belum ada daftar kamera. Klik Start atau muat ulang perangkat setelah memberi izin browser.
+                            </p>
+                          ) : (
+                            videoDevices.map((device, index) => {
+                              const isSelected = device.deviceId === selectedVideoId;
+                              const label = device.label || `Kamera ${index + 1}`;
+                              return (
+                                <button
+                                  key={device.deviceId || index}
+                                  type="button"
+                                  disabled={switchingDevice}
+                                  onClick={() => handleSelectVideoDevice(device.deviceId)}
+                                  className={`flex min-h-[40px] w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left text-xs transition-colors disabled:opacity-60 ${
+                                    isSelected
+                                      ? 'border-[#2563EB] bg-[#16274A] font-semibold text-white'
+                                      : 'border-transparent bg-[#0E1628] text-[#CBD5E1] hover:border-[#26385C] hover:bg-[#142038]'
+                                  }`}
+                                >
+                                  <span className="truncate">{label}</span>
+                                  {isSelected && (
+                                    <span className="shrink-0 rounded bg-[#2563EB] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                                      Aktif
+                                    </span>
+                                  )}
+                                </button>
+                              );
+                            })
+                          )
+                        ) : audioDevices.length === 0 ? (
+                          <p className="px-2 py-3 text-xs text-[#94A3B8]">
+                            Belum ada daftar mikrofon. Beri izin mikrofon di browser lalu muat ulang perangkat.
+                          </p>
+                        ) : (
+                          audioDevices.map((device, index) => {
+                            const isSelected = device.deviceId === selectedAudioId;
+                            const label = device.label || `Mikrofon ${index + 1}`;
+                            return (
+                              <button
+                                key={device.deviceId || index}
+                                type="button"
+                                disabled={switchingDevice}
+                                onClick={() => handleSelectAudioDevice(device.deviceId)}
+                                className={`flex min-h-[40px] w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left text-xs transition-colors disabled:opacity-60 ${
+                                  isSelected
+                                    ? 'border-[#2563EB] bg-[#16274A] font-semibold text-white'
+                                    : 'border-transparent bg-[#0E1628] text-[#CBD5E1] hover:border-[#26385C] hover:bg-[#142038]'
+                                }`}
+                              >
+                                <span className="truncate">{label}</span>
+                                {isSelected && (
+                                  <span className="shrink-0 rounded bg-[#2563EB] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                                    Aktif
+                                  </span>
+                                )}
+                              </button>
+                            );
+                          })
+                        )}
+                      </div>
+
+                      <div className="mt-2 flex items-center justify-between gap-2 border-t border-[#1D2B47] pt-2">
+                        <button
+                          type="button"
+                          onClick={handleToggleMirrorCamera}
+                          aria-pressed={mirrorCamera}
+                          className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-semibold transition-colors ${
+                            mirrorCamera
+                              ? 'border-[#FACC15] bg-[#FACC15]/15 text-[#FACC15]'
+                              : 'border-[#26385C] bg-[#0E1628] text-[#CBD5E1] hover:border-[#60A5FA]'
+                          }`}
+                        >
+                          <FlipHorizontalIcon className="h-3.5 w-3.5" />
+                          <span>{mirrorCamera ? 'Flip: Mirror' : 'Flip: Normal'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => refreshMediaDevices()}
+                          className="min-h-[34px] rounded px-2 py-1 text-[11px] font-medium text-[#60A5FA] hover:bg-[#152442]"
+                        >
+                          {switchingDevice ? 'Mengganti...' : 'Muat ulang'}
+                        </button>
+                      </div>
+                    </>
+                  )}
                 </div>
               )}
 
@@ -1137,78 +1216,43 @@ export function VideoChatPage() {
                   } ${localStream && !camOff ? 'block' : 'hidden'}`}
                 />
                 {(!localStream || camOff) && (
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center text-xs text-[#94A3B8] sm:text-sm">
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 px-4 text-center text-xs text-[#94A3B8] sm:text-sm">
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#223354] bg-[#0F182D] text-[#93C5FD]">
                       <VideoOffIcon className="h-6 w-6" />
                     </span>
                     <span className="font-medium text-[#CBD5E1]">
-                      {localStream ? 'Kamera Anda dimatikan' : 'Preview kamera Anda'}
+                      {localStream ? 'Kamera Anda dimatikan' : 'Kamera Anda belum aktif'}
                     </span>
                     {!localStream && (
                       <button
                         type="button"
                         onClick={() => acquireLocalMedia({ forceNew: true })}
-                        className="mt-1 min-h-[40px] rounded-full border border-[#3B82F6]/60 bg-[#16274A] px-4 text-xs font-semibold text-[#DBEAFE] hover:bg-[#1D4ED8] hover:text-white"
+                        className="mt-0.5 min-h-[38px] rounded-full border border-[#3B82F6]/50 bg-[#16274A]/90 px-4 text-xs font-semibold text-[#DBEAFE] hover:bg-[#1D4ED8] hover:text-white"
                       >
-                        Nyalakan Preview Kamera
+                        Nyalakan Kamera
                       </button>
                     )}
                   </div>
                 )}
 
-                <div
-                  className={`absolute right-2.5 top-2.5 z-10 flex items-center gap-1.5 transition-opacity duration-150 sm:right-3 sm:top-3 ${
+                <button
+                  type="button"
+                  onClick={() => handleOpenDeviceMenu(deviceMenuTab ? deviceMenuTab : 'video')}
+                  aria-label="Pengaturan kamera, mikrofon, flip, dan posisi"
+                  aria-expanded={Boolean(deviceMenuTab)}
+                  title="Atur Kamera, Mic, Flip & Posisi"
+                  className={`absolute right-2.5 top-2.5 z-10 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-150 sm:right-3 sm:top-3 ${
                     deviceMenuTab
-                      ? 'opacity-100'
-                      : 'opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100'
+                      ? 'border-[#3B82F6] bg-[#2563EB] text-white opacity-100'
+                      : 'border-white/15 bg-[#070B14]/65 text-[#E2E8F0] opacity-80 hover:border-[#3B82F6] hover:bg-[#152442] hover:opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100'
                   }`}
                 >
-                  <button
-                    type="button"
-                    onClick={handleToggleMirrorCamera}
-                    aria-label={mirrorCamera ? 'Matikan mirror kamera (tampilan normal)' : 'Aktifkan mirror kamera'}
-                    aria-pressed={mirrorCamera}
-                    title={mirrorCamera ? 'Flip kamera: Mirror aktif (klik untuk normal)' : 'Flip kamera: Normal (klik untuk mirror)'}
-                    className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors sm:h-10 sm:w-10 ${
-                      mirrorCamera
-                        ? 'border-[#FACC15] bg-[#FACC15] text-[#091229]'
-                        : 'border-[#26385C] bg-[#070B14]/85 text-[#E2E8F0] hover:border-[#3B82F6] hover:bg-[#152442]'
-                    }`}
-                  >
-                    <FlipHorizontalIcon className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleOpenDeviceMenu('video')}
-                    aria-label="Pilih perangkat kamera"
-                    aria-expanded={deviceMenuTab === 'video'}
-                    title="Ganti kamera (Integrated / OBS / Webcam)"
-                    className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors sm:h-10 sm:w-10 ${
-                      deviceMenuTab === 'video'
-                        ? 'border-[#3B82F6] bg-[#2563EB] text-white'
-                        : 'border-[#26385C] bg-[#070B14]/85 text-[#E2E8F0] hover:border-[#3B82F6] hover:bg-[#152442]'
-                    }`}
-                  >
-                    <VideoIcon className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleOpenDeviceMenu('audio')}
-                    aria-label="Pilih perangkat mikrofon"
-                    aria-expanded={deviceMenuTab === 'audio'}
-                    title="Ganti mikrofon"
-                    className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors sm:h-10 sm:w-10 ${
-                      deviceMenuTab === 'audio'
-                        ? 'border-[#3B82F6] bg-[#2563EB] text-white'
-                        : 'border-[#26385C] bg-[#070B14]/85 text-[#E2E8F0] hover:border-[#3B82F6] hover:bg-[#152442]'
-                    }`}
-                  >
-                    <MicIcon className="h-4 w-4" />
-                  </button>
-                </div>
+                  <SlidersIcon className="h-4 w-4" />
+                </button>
 
-                <span className="absolute bottom-2.5 left-2.5 rounded-full bg-[#070C18]/80 px-2.5 py-1 text-[11px] font-semibold text-[#E2E8F0] backdrop-blur-sm sm:bottom-3 sm:left-3">
-                  Anda {micMuted ? '(Bisukan)' : !mirrorCamera ? '(Normal)' : '(Mirror)'}
+                <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#070C18]/75 px-2.5 py-1 text-[11px] font-semibold text-[#E2E8F0] backdrop-blur-sm sm:bottom-3 sm:left-3">
+                  <span>Anda</span>
+                  {micMuted && <MicOffIcon className="h-3 w-3 text-[#FCA5A5]" />}
                 </span>
               </div>
             </div>
@@ -1216,9 +1260,9 @@ export function VideoChatPage() {
 
           <div
             style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
-            className="relative flex shrink-0 flex-col items-center gap-2 rounded-[22px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-2.5 pt-2.5 shadow-sm sm:flex-row sm:flex-wrap sm:justify-center sm:rounded-full sm:px-4 sm:py-2"
+            className="relative flex shrink-0 items-center justify-center gap-2 rounded-[22px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-3 pt-2 shadow-sm sm:mx-auto sm:w-fit sm:rounded-full sm:px-3.5 sm:py-2"
           >
-            <div className="flex w-full items-center justify-center gap-2 sm:w-auto">
+            <div className="flex flex-1 items-center justify-center gap-2 sm:flex-none">
               {!isActiveFlow ? (
                 <button
                   type="button"
@@ -1251,21 +1295,21 @@ export function VideoChatPage() {
               )}
             </div>
 
-            <div className="flex items-center justify-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5">
               <button
                 type="button"
                 onClick={handleToggleMic}
                 disabled={!localStream}
                 aria-pressed={micMuted}
                 aria-label={micMuted ? 'Aktifkan mikrofon' : 'Bisukan mikrofon'}
-                className={`inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-full border px-0 text-sm font-semibold transition-colors disabled:opacity-45 sm:px-3.5 ${
+                title={micMuted ? 'Aktifkan mikrofon' : 'Bisukan mikrofon'}
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors disabled:opacity-45 ${
                   micMuted
                     ? 'border-[var(--jilie-error-border)] bg-[var(--jilie-error-bg)] text-[var(--jilie-error-text)]'
                     : 'border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text)] hover:border-[#2563EB]'
                 }`}
               >
                 {micMuted ? <MicOffIcon className="h-4 w-4" /> : <MicIcon className="h-4 w-4" />}
-                <span className="hidden sm:inline">{micMuted ? 'Unmute' : 'Mute'}</span>
               </button>
 
               <button
@@ -1274,159 +1318,59 @@ export function VideoChatPage() {
                 disabled={!localStream}
                 aria-pressed={camOff}
                 aria-label={camOff ? 'Nyalakan kamera' : 'Matikan kamera'}
-                className={`inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-full border px-0 text-sm font-semibold transition-colors disabled:opacity-45 sm:px-3.5 ${
+                title={camOff ? 'Nyalakan kamera' : 'Matikan kamera'}
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors disabled:opacity-45 ${
                   camOff
                     ? 'border-[var(--jilie-error-border)] bg-[var(--jilie-error-bg)] text-[var(--jilie-error-text)]'
                     : 'border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text)] hover:border-[#2563EB]'
                 }`}
               >
                 {camOff ? <VideoOffIcon className="h-4 w-4" /> : <VideoIcon className="h-4 w-4" />}
-                <span className="hidden sm:inline">{camOff ? 'Cam Off' : 'Cam On'}</span>
               </button>
-
-              <div ref={layoutMenuRef} className="relative">
-                <button
-                  type="button"
-                  onClick={() => setLayoutMenuOpen((prev) => !prev)}
-                  aria-expanded={layoutMenuOpen}
-                  aria-label="Atur tata letak dan posisi kamera"
-                  title="Atur tata letak & posisi kamera"
-                  className={`inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-full border px-0 text-sm font-semibold transition-colors sm:px-3.5 ${
-                    layoutMenuOpen
-                      ? 'border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
-                      : 'border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text)] hover:border-[#2563EB]'
-                  }`}
-                >
-                  <LayoutIcon className="h-4 w-4" />
-                  <span className="hidden sm:inline">Posisi</span>
-                </button>
-
-                {layoutMenuOpen && (
-                  <div
-                    role="dialog"
-                    aria-label="Pengaturan posisi kamera"
-                    className="absolute bottom-full right-0 z-40 mb-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-3.5 text-left shadow-2xl"
-                  >
-                    <p className="text-xs font-bold uppercase tracking-wide text-[var(--jilie-text-muted)]">
-                      Tata Letak Video
-                    </p>
-                    <div className="mt-2 grid grid-cols-3 gap-1.5">
-                      {[
-                        { key: 'side_by_side', label: 'Sejajar' },
-                        { key: 'stacked', label: 'Atas-Bawah' },
-                        { key: 'pip', label: 'PiP' },
-                      ].map((opt) => (
-                        <button
-                          key={opt.key}
-                          type="button"
-                          onClick={() => handleSelectLayoutMode(opt.key)}
-                          className={`min-h-[40px] rounded-xl border px-2 text-xs font-bold transition-colors ${
-                            layoutMode === opt.key
-                              ? 'border-[#FACC15] bg-[#FACC15] text-[#091229]'
-                              : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#2563EB]'
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      ))}
-                    </div>
-
-                    <p className="mt-3.5 text-xs font-bold uppercase tracking-wide text-[var(--jilie-text-muted)]">
-                      Posisi Kamera Anda
-                    </p>
-                    {layoutMode === 'pip' ? (
-                      <div className="mt-2 grid grid-cols-2 gap-1.5">
-                        {[
-                          { key: 'top-left', label: 'Kiri Atas' },
-                          { key: 'top-right', label: 'Kanan Atas' },
-                          { key: 'bottom-left', label: 'Kiri Bawah' },
-                          { key: 'bottom-right', label: 'Kanan Bawah' },
-                        ].map((corner) => (
-                          <button
-                            key={corner.key}
-                            type="button"
-                            onClick={() => handleSelectPipCorner(corner.key)}
-                            className={`min-h-[40px] rounded-xl border px-2.5 text-xs font-semibold transition-colors ${
-                              pipCorner === corner.key
-                                ? 'border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
-                                : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#2563EB]'
-                            }`}
-                          >
-                            {corner.label}
-                          </button>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="mt-2 grid grid-cols-2 gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => handleToggleSelfPosition(false)}
-                          className={`min-h-[40px] rounded-xl border px-2.5 text-xs font-semibold transition-colors ${
-                            !selfFirst
-                              ? 'border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
-                              : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#2563EB]'
-                          }`}
-                        >
-                          {layoutMode === 'stacked' ? 'Bawah' : 'Kanan / Bawah'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleToggleSelfPosition(true)}
-                          className={`min-h-[40px] rounded-xl border px-2.5 text-xs font-semibold transition-colors ${
-                            selfFirst
-                              ? 'border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
-                              : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#2563EB]'
-                          }`}
-                        >
-                          {layoutMode === 'stacked' ? 'Atas' : 'Kiri / Atas'}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
 
               <button
                 type="button"
                 onClick={() => setChatOpen((prev) => !prev)}
                 aria-expanded={chatOpen}
                 aria-label="Buka atau tutup text chat"
-                className={`relative inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-full border px-0 text-sm font-semibold transition-colors sm:px-3.5 ${
+                title="Text Chat"
+                className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden ${
                   chatOpen
                     ? 'border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
                     : 'border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text)] hover:border-[#2563EB]'
                 }`}
               >
                 <ChatIcon className="h-4 w-4" />
-                <span className="hidden sm:inline">Text Chat</span>
                 {unreadCount > 0 && !chatOpen && (
-                  <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FACC15] px-1 text-[11px] font-bold text-[#091229] sm:static">
+                  <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FACC15] px-1 text-[11px] font-bold text-[#091229]">
                     {unreadCount}
                   </span>
                 )}
               </button>
 
-              <button
-                type="button"
-                disabled={!partner}
-                onClick={() => setReportModalOpen(true)}
-                aria-label="Laporkan pengguna"
-                className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-0 text-sm font-semibold text-[var(--jilie-gold-text)] transition-colors hover:border-[#F59E0B] disabled:opacity-40 sm:px-3.5"
-              >
-                <FlagIcon className="h-4 w-4" />
-                <span className="hidden md:inline">Report</span>
-              </button>
-
-              <button
-                type="button"
-                disabled={!partner}
-                onClick={() => setBlockModalOpen(true)}
-                aria-label="Blokir pengguna"
-                className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-0 text-sm font-semibold text-[#DC2626] transition-colors hover:border-[#DC2626] disabled:opacity-40 sm:px-3.5"
-              >
-                <BlockIcon className="h-4 w-4" />
-                <span className="hidden md:inline">Block</span>
-              </button>
+              {partner && (
+                <>
+                  <span aria-hidden="true" className="mx-0.5 h-6 w-px bg-[var(--jilie-border)]" />
+                  <button
+                    type="button"
+                    onClick={() => setReportModalOpen(true)}
+                    aria-label="Laporkan pengguna"
+                    title="Laporkan pengguna"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-gold-text)] transition-colors hover:border-[#F59E0B]"
+                  >
+                    <FlagIcon className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setBlockModalOpen(true)}
+                    aria-label="Blokir pengguna"
+                    title="Blokir pengguna"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] text-[#DC2626] transition-colors hover:border-[#DC2626]"
+                  >
+                    <BlockIcon className="h-4 w-4" />
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>
