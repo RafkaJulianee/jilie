@@ -175,6 +175,25 @@ export function MoonIcon({ className = 'w-5 h-5' }) {
   );
 }
 
+export function FlipHorizontalIcon({ className = 'w-5 h-5' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3v18" strokeDasharray="2.5 2.5" />
+      <path d="M8.5 7L4 17h4.5V7Z" />
+      <path d="M15.5 7L20 17h-4.5V7Z" fill="currentColor" fillOpacity="0.28" />
+    </svg>
+  );
+}
+
+export function LayoutIcon({ className = 'w-5 h-5' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+      <path d="M12 4v16" />
+    </svg>
+  );
+}
+
 export function GoogleMark({ className = 'w-5 h-5' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true">

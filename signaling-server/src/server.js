@@ -56,6 +56,14 @@ function getSocketForUser(userId) {
   return socketId ? io.sockets.sockets.get(socketId) || null : null;
 }
 
+function broadcastPresenceStats() {
+  io.emit('presence:stats', {
+    online_users: userSockets.size,
+    searching_users: matchingEngine.queue.size,
+    in_call_users: sessionManager.sessionsByUuid.size * 2,
+  });
+}
+
 async function finalizeMatchPair(pair) {
   const { userOne, userTwo, matchedScope } = pair;
   const socketOne = getSocketForUser(userOne.userId);
@@ -101,6 +109,7 @@ async function finalizeMatchPair(pair) {
       initiator: false,
       partner: created.user_one_card,
     });
+    broadcastPresenceStats();
   } catch (err) {
     matchingEngine.releaseFromSession(userOne.userId);
     matchingEngine.releaseFromSession(userTwo.userId);
@@ -150,6 +159,7 @@ async function terminateActiveSession(sessionUuid, { endedByUserId = null, reaso
     await laravelClient.updateUserStatus(session.userTwoId, { status: 'online', socket_id: socketTwo.id });
   }
 
+  broadcastPresenceStats();
   return session;
 }
 
@@ -258,6 +268,7 @@ io.on('connection', (socket) => {
 
   userSockets.set(userId, socket.id);
   userContexts.set(userId, ctx);
+  broadcastPresenceStats();
 
   // Resume an active call if the user reconnected within the grace period.
   const pendingSession = sessionManager.getByUserId(userId);
@@ -323,6 +334,7 @@ io.on('connection', (socket) => {
     }
 
     socket.emit('queue:joined', { scope });
+    broadcastPresenceStats();
     void laravelClient.updateUserStatus(userId, {
       status: 'searching',
       active_scope: scope,
@@ -358,6 +370,7 @@ io.on('connection', (socket) => {
   socket.on('queue:leave', async () => {
     matchingEngine.dequeue(userId);
     socket.emit('queue:left');
+    broadcastPresenceStats();
     await laravelClient.updateUserStatus(userId, {
       status: 'online',
       socket_id: socket.id,
@@ -438,6 +451,7 @@ io.on('connection', (socket) => {
     }
 
     socket.emit('queue:joined', { scope });
+    broadcastPresenceStats();
     void laravelClient.updateUserStatus(userId, {
       status: 'searching',
       active_scope: scope,
@@ -532,6 +546,7 @@ io.on('connection', (socket) => {
     userSockets.delete(userId);
     matchingEngine.dequeue(userId);
     chatGuard.clearUser(userId);
+    broadcastPresenceStats();
 
     const activeSession = sessionManager.getByUserId(userId);
     if (activeSession) {

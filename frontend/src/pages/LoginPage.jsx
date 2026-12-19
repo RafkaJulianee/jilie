@@ -58,8 +58,8 @@ export function LoginPage() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-md px-4 py-12 sm:py-16">
-        <div className="rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm sm:p-8">
+      <div className="mx-auto max-w-md px-4 py-7 sm:py-16">
+        <div className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-5 shadow-sm sm:rounded-[28px] sm:p-8">
           <h1 className="text-3xl font-extrabold text-[var(--jilie-text)]">
             Masuk ke{' '}
             <span className="relative inline-block font-serif-accent font-normal text-[var(--jilie-accent-text)]">
@@ -94,7 +94,7 @@ export function LoginPage() {
                 value={form.login}
                 onChange={(e) => setForm((prev) => ({ ...prev, login: e.target.value }))}
                 placeholder="email@domain.com atau username"
-                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-4 text-sm text-[var(--jilie-text)] placeholder-[var(--jilie-text-muted)] focus:border-[#2563EB]"
+                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-4 text-base text-[var(--jilie-text)] placeholder-[var(--jilie-text-muted)] focus:border-[#2563EB] sm:text-sm"
               />
             </div>
 
@@ -110,7 +110,7 @@ export function LoginPage() {
                 value={form.password}
                 onChange={(e) => setForm((prev) => ({ ...prev, password: e.target.value }))}
                 placeholder="Masukkan kata sandi"
-                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-4 text-sm text-[var(--jilie-text)] placeholder-[var(--jilie-text-muted)] focus:border-[#2563EB]"
+                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-4 text-base text-[var(--jilie-text)] placeholder-[var(--jilie-text-muted)] focus:border-[#2563EB] sm:text-sm"
               />
             </div>
 

@@ -17,6 +17,7 @@ export function useVideoChatEngine({ token, user, enabled }) {
   const iceRecoveryTimerRef = useRef(null);
   const skipTransitionTimerRef = useRef(null);
   const autoRequeueTimerRef = useRef(null);
+  const isStoppedRef = useRef(true);
   const activeScopeRef = useRef(user?.profile?.preferred_scope || 'country');
   const userRegionRef = useRef({
     country_id: user?.profile?.country_id ?? null,
@@ -45,7 +46,11 @@ export function useVideoChatEngine({ token, user, enabled }) {
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [callSeconds, setCallSeconds] = useState(0);
-  const [searchSeconds, setSearchSeconds] = useState(0);
+  const [onlineStats, setOnlineStats] = useState({
+    online_users: 0,
+    searching_users: 0,
+    in_call_users: 0,
+  });
 
   const clearTransitionTimers = useCallback(() => {
     if (skipTransitionTimerRef.current) {
@@ -97,7 +102,6 @@ export function useVideoChatEngine({ token, user, enabled }) {
       setPartnerChatDisabled(false);
       setCallSeconds(0);
       if (nextStatus === 'idle') {
-        setSearchSeconds(0);
         setTransitionMode(null);
       }
       setStatus(nextStatus);
@@ -109,18 +113,6 @@ export function useVideoChatEngine({ token, user, enabled }) {
     if (status !== 'in_call') return undefined;
     const interval = setInterval(() => {
       setCallSeconds((prev) => prev + 1);
-    }, 1000);
-    return () => clearInterval(interval);
-  }, [status]);
-
-  useEffect(() => {
-    if (status !== 'searching') {
-      setSearchSeconds(0);
-      return undefined;
-    }
-    setSearchSeconds(0);
-    const interval = setInterval(() => {
-      setSearchSeconds((prev) => prev + 1);
     }, 1000);
     return () => clearInterval(interval);
   }, [status]);
@@ -291,6 +283,15 @@ export function useVideoChatEngine({ token, user, enabled }) {
       setError('');
     });
 
+    socket.on('presence:stats', (payload) => {
+      if (!payload) return;
+      setOnlineStats({
+        online_users: Number(payload.online_users || 0),
+        searching_users: Number(payload.searching_users || 0),
+        in_call_users: Number(payload.in_call_users || 0),
+      });
+    });
+
     socket.on('disconnect', () => {
       setSocketConnected(false);
     });
@@ -417,14 +418,14 @@ export function useVideoChatEngine({ token, user, enabled }) {
         return;
       }
 
-      if (!ended_by_self && reason === 'next' && localStreamRef.current) {
+      if (!ended_by_self && reason === 'next' && !isStoppedRef.current && localStreamRef.current) {
         clearTransitionTimers();
         resetSessionState('searching');
         setTransitionMode('skipped_by_partner');
         setNotice('');
 
         autoRequeueTimerRef.current = setTimeout(() => {
-          if (socketRef.current?.connected && localStreamRef.current) {
+          if (!isStoppedRef.current && socketRef.current?.connected && localStreamRef.current) {
             socketRef.current.emit('queue:join', {
               scope: activeScopeRef.current,
               region: userRegionRef.current,
@@ -490,6 +491,7 @@ export function useVideoChatEngine({ token, user, enabled }) {
       setNotice('');
       clearTransitionTimers();
       setTransitionMode(null);
+      isStoppedRef.current = false;
       activeScopeRef.current = scope;
       localStreamRef.current = localStream;
 
@@ -513,6 +515,7 @@ export function useVideoChatEngine({ token, user, enabled }) {
       setError('');
       setNotice('');
       clearTransitionTimers();
+      isStoppedRef.current = false;
       activeScopeRef.current = scope;
       localStreamRef.current = localStream;
       cleanupPeerConnection();
@@ -540,8 +543,8 @@ export function useVideoChatEngine({ token, user, enabled }) {
   }, []);
 
   const stopAll = useCallback(() => {
+    isStoppedRef.current = true;
     clearTransitionTimers();
-    localStreamRef.current = null;
     socketRef.current?.emit('session:stop');
     resetSessionState('idle');
   }, [resetSessionState, clearTransitionTimers]);
@@ -597,7 +600,7 @@ export function useVideoChatEngine({ token, user, enabled }) {
     notice,
     error,
     callSeconds,
-    searchSeconds,
+    onlineStats,
     startMatching,
     nextPartner,
     updateQueueScope,

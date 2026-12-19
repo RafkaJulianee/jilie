@@ -29,12 +29,20 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
   };
 
   const isStaff = user?.role === 'admin' || user?.role === 'moderator';
+  const showMobileBottomNav = isAuthenticated && !hideFooter;
 
   const navLinkClass = ({ isActive }) =>
     `inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-all ${
       isActive
         ? 'border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
         : 'border-[var(--jilie-border)] bg-[var(--jilie-surface)] text-[var(--jilie-text-secondary)] hover:border-[#2563EB] hover:text-[var(--jilie-text)]'
+    }`;
+
+  const bottomNavClass = ({ isActive }) =>
+    `flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[11px] font-semibold transition-colors ${
+      isActive
+        ? 'bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
+        : 'text-[var(--jilie-text-muted)] hover:text-[var(--jilie-text)]'
     }`;
 
   return (
@@ -50,8 +58,12 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
         style={{ backgroundColor: 'var(--jilie-header-bg)' }}
         className="sticky top-0 z-40 border-b border-[var(--jilie-border)] backdrop-blur-md"
       >
-        <div className={`mx-auto flex h-18 items-center justify-between gap-3 px-4 sm:px-6 ${fullWidth ? 'max-w-[1600px]' : 'max-w-6xl'}`}>
-          <Link to={isAuthenticated ? '/chat' : '/'} className="inline-flex min-h-[44px] items-center rounded-full pr-2">
+        <div
+          className={`mx-auto flex h-14 items-center justify-between gap-2 px-3 sm:h-16 sm:px-6 md:h-18 ${
+            fullWidth ? 'max-w-[1600px]' : 'max-w-6xl'
+          }`}
+        >
+          <Link to={isAuthenticated ? '/chat' : '/'} className="inline-flex min-h-[44px] items-center rounded-full pr-1">
             <BrandMark />
           </Link>
 
@@ -105,7 +117,7 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
               aria-label={isDark ? 'Ubah ke mode terang' : 'Ubah ke mode gelap'}
               aria-pressed={!isDark}
               title={isDark ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-3.5 text-sm font-semibold text-[var(--jilie-text)] transition-colors hover:border-[#2563EB]"
+              className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-full border border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-3 text-sm font-semibold text-[var(--jilie-text)] transition-colors hover:border-[#2563EB]"
             >
               {isDark ? (
                 <>
@@ -162,9 +174,9 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-3.5 text-sm font-semibold text-[var(--jilie-text)] md:hidden"
+              className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-3.5 text-sm font-semibold text-[var(--jilie-text)] md:hidden"
             >
-              {mobileOpen ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
+              {mobileOpen ? <CloseIcon className="h-4 w-4" /> : <MenuIcon className="h-4 w-4" />}
               <span>{mobileOpen ? 'Tutup' : 'Menu'}</span>
             </button>
           </div>
@@ -174,8 +186,19 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
           <nav
             id="mobile-navigation"
             aria-label="Navigasi seluler"
-            className="border-t border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-4 py-4 md:hidden"
+            className="border-t border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-4 py-4 shadow-xl md:hidden"
           >
+            {isAuthenticated && (
+              <div className="mb-3 flex items-center gap-3 rounded-2xl border border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] p-3">
+                <UserAvatar src={user?.profile?.avatar_url} name={user?.profile?.display_name || user?.name} size="sm" />
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-[var(--jilie-text)]">
+                    {user?.profile?.display_name || user?.name}
+                  </p>
+                  <p className="truncate text-xs text-[var(--jilie-text-muted)]">@{user?.username}</p>
+                </div>
+              </div>
+            )}
             <div className="flex flex-col gap-2">
               {isAuthenticated ? (
                 <>
@@ -200,7 +223,7 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="mt-2 min-h-[44px] w-full rounded-full border border-[var(--jilie-error-border)] bg-[var(--jilie-error-bg)] px-4 text-left text-sm font-semibold text-[var(--jilie-error-text)]"
+                    className="mt-2 min-h-[44px] w-full rounded-full border border-[var(--jilie-error-border)] bg-[var(--jilie-error-bg)] px-4 text-center text-sm font-semibold text-[var(--jilie-error-text)]"
                   >
                     Keluar dari akun
                   </button>
@@ -216,7 +239,7 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
                   <Link
                     to="/register"
                     onClick={() => setMobileOpen(false)}
-                    className="mt-1 inline-flex min-h-[46px] items-center justify-between rounded-full bg-[#1D4ED8] py-1 pl-5 pr-1.5 text-sm font-semibold text-white"
+                    className="mt-1 inline-flex min-h-[48px] items-center justify-between rounded-full bg-[#1D4ED8] py-1 pl-5 pr-1.5 text-sm font-bold text-white"
                   >
                     <span>Buat Akun Jilie</span>
                     <ArrowCircleIcon bgClass="bg-white text-[#091229]" />
@@ -228,36 +251,43 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
         )}
       </header>
 
-      <main id="main-content" className="flex-1">
+      <main
+        id="main-content"
+        className={`flex-1 ${showMobileBottomNav ? 'pb-22 md:pb-0' : ''}`}
+      >
         {children}
       </main>
 
       {!hideFooter && (
-        <footer className="border-t border-[var(--jilie-border)] bg-[var(--jilie-footer-bg)]">
-          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-[var(--jilie-text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <div className="flex items-center gap-3">
+        <footer
+          className={`border-t border-[var(--jilie-border)] bg-[var(--jilie-footer-bg)] ${
+            showMobileBottomNav ? 'pb-20 md:pb-0' : ''
+          }`}
+        >
+          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-7 text-sm text-[var(--jilie-text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
               <BrandMark />
-              <span>Random video chat aman berbasis wilayah.</span>
+              <span className="text-xs sm:text-sm">Random video chat aman berbasis wilayah.</span>
             </div>
-            <div className="flex flex-wrap items-center gap-4">
-              <Link to="/" className="hover:text-[var(--jilie-text)]">
+            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+              <Link to="/" className="min-h-[44px] inline-flex items-center hover:text-[var(--jilie-text)]">
                 Beranda
               </Link>
               {isAuthenticated ? (
                 <>
-                  <Link to="/chat" className="hover:text-[var(--jilie-text)]">
+                  <Link to="/chat" className="min-h-[44px] inline-flex items-center hover:text-[var(--jilie-text)]">
                     Video Chat
                   </Link>
-                  <Link to="/settings" className="hover:text-[var(--jilie-text)]">
+                  <Link to="/settings" className="min-h-[44px] inline-flex items-center hover:text-[var(--jilie-text)]">
                     Privasi & Keamanan
                   </Link>
                 </>
               ) : (
                 <>
-                  <Link to="/login" className="hover:text-[var(--jilie-text)]">
+                  <Link to="/login" className="min-h-[44px] inline-flex items-center hover:text-[var(--jilie-text)]">
                     Masuk
                   </Link>
-                  <Link to="/register" className="hover:text-[var(--jilie-text)]">
+                  <Link to="/register" className="min-h-[44px] inline-flex items-center hover:text-[var(--jilie-text)]">
                     Buat Akun
                   </Link>
                 </>
@@ -265,6 +295,36 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
             </div>
           </div>
         </footer>
+      )}
+
+      {showMobileBottomNav && (
+        <nav
+          aria-label="Navigasi cepat bawah"
+          style={{
+            backgroundColor: 'var(--jilie-header-bg)',
+            paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))',
+          }}
+          className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-1 border-t border-[var(--jilie-border)] px-2 pt-1.5 backdrop-blur-md md:hidden"
+        >
+          <NavLink to="/chat" className={bottomNavClass}>
+            <VideoIcon className="h-5 w-5" />
+            <span>Chat</span>
+          </NavLink>
+          <NavLink to="/profile" className={bottomNavClass}>
+            <UserIcon className="h-5 w-5" />
+            <span>Profil</span>
+          </NavLink>
+          <NavLink to="/settings" className={bottomNavClass}>
+            <SlidersIcon className="h-5 w-5" />
+            <span>Atur</span>
+          </NavLink>
+          {isStaff && (
+            <NavLink to="/admin" className={bottomNavClass}>
+              <AdminIcon className="h-5 w-5" />
+              <span>Admin</span>
+            </NavLink>
+          )}
+        </nav>
       )}
     </div>
   );

@@ -80,14 +80,14 @@ export function RegisterPage() {
   };
 
   const inputClass =
-    'mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-3.5 text-sm text-[var(--jilie-text)] placeholder-[var(--jilie-text-muted)] focus:border-[#2563EB]';
+    'mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-3.5 text-base text-[var(--jilie-text)] placeholder-[var(--jilie-text-muted)] focus:border-[#2563EB] sm:text-sm';
   const selectClass =
-    'mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface)] px-3 text-sm text-[var(--jilie-text)] disabled:opacity-50';
+    'mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface)] px-3 text-base text-[var(--jilie-text)] disabled:opacity-50 sm:text-sm';
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-2xl px-4 py-10 sm:py-14">
-        <div className="rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm sm:p-8">
+      <div className="mx-auto max-w-2xl px-4 py-6 sm:py-14">
+        <div className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-5 shadow-sm sm:rounded-[28px] sm:p-8">
           <h1 className="text-3xl font-extrabold text-[var(--jilie-text)]">
             Buat Akun{' '}
             <span className="relative inline-block font-serif-accent font-normal text-[var(--jilie-accent-text)]">

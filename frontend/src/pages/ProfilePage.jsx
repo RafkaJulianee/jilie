@@ -165,27 +165,30 @@ export function ProfilePage() {
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   };
 
+  const fieldClass =
+    'mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-3.5 text-base text-[var(--jilie-text)] placeholder-[var(--jilie-text-muted)] disabled:opacity-50 sm:text-sm';
+
   return (
     <AppShell>
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:py-12">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#18243E] pb-6">
+      <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8 lg:py-12">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--jilie-border)] pb-6">
           <div>
-            <h1 className="text-3xl font-extrabold text-[#F8FAFC]">
+            <h1 className="text-3xl font-extrabold text-[var(--jilie-text)]">
               Profil{' '}
-              <span className="relative inline-block font-serif-accent font-normal text-[#60A5FA]">
+              <span className="relative inline-block font-serif-accent font-normal text-[var(--jilie-accent-text)]">
                 Pengguna
                 <SquiggleUnderline color="#FACC15" className="absolute -bottom-1.5 left-0 h-2.5 w-full" />
               </span>
             </h1>
-            <p className="mt-2 text-sm text-[#CBD5E1]">
+            <p className="mt-2 text-sm text-[var(--jilie-text-secondary)]">
               Kelola tampilan nama, foto profil, dan wilayah yang digunakan mesin pencocokan regional.
             </p>
           </div>
           <span
             className={`inline-flex items-center rounded-full border px-3.5 py-1.5 text-xs font-bold ${
               user?.email_verified
-                ? 'border-[#065F46] bg-[#0B2620] text-[#6EE7B7]'
-                : 'border-[#92400E] bg-[#291B0A] text-[#FCD34D]'
+                ? 'border-[var(--jilie-success-border)] bg-[var(--jilie-success-bg)] text-[var(--jilie-success-text)]'
+                : 'border-[var(--jilie-warn-border)] bg-[var(--jilie-warn-bg)] text-[var(--jilie-warn-text)]'
             }`}
           >
             {user?.email_verified ? 'Email terverifikasi' : 'Email belum terverifikasi'}
@@ -198,14 +201,14 @@ export function ProfilePage() {
         </div>
 
         {!user?.email_verified && (
-          <div className="mt-5 rounded-xl border border-[#92400E] bg-[#221709] p-4 text-sm text-[#FDE68A]">
-            <p className="font-medium">Verifikasi email diperlukan sebelum memulai video chat.</p>
+          <div className="mt-5 rounded-2xl border border-[var(--jilie-warn-border)] bg-[var(--jilie-warn-bg)] p-4 text-sm text-[var(--jilie-warn-text)]">
+            <p className="font-semibold">Verifikasi email diperlukan sebelum memulai video chat.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={handleResendVerification}
                 disabled={resendBusy}
-                className="min-h-[44px] rounded-lg bg-[#2563EB] px-4 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-60"
+                className="min-h-[44px] rounded-full bg-[#1D4ED8] px-4 text-xs font-semibold text-white hover:bg-[#2563EB] disabled:opacity-60"
               >
                 {resendBusy ? 'Mengirim...' : 'Kirim ulang tautan verifikasi'}
               </button>
@@ -213,7 +216,7 @@ export function ProfilePage() {
                 <button
                   type="button"
                   onClick={handleVerifyLocalLink}
-                  className="min-h-[44px] rounded-lg border border-[#3B82F6] bg-[#0F1E3A] px-4 text-xs font-semibold text-[#93C5FD] hover:bg-[#172B52]"
+                  className="min-h-[44px] rounded-full border border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] px-4 text-xs font-semibold text-[var(--jilie-accent-soft-text)]"
                 >
                   Verifikasi sekarang (mode lokal)
                 </button>
@@ -224,18 +227,18 @@ export function ProfilePage() {
 
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
           <aside className="lg:col-span-4">
-            <div className="rounded-2xl border border-[#1E2C47] bg-[#0E1525] p-6">
+            <div className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm">
               <div className="flex flex-col items-center text-center">
                 <UserAvatar
                   src={user?.profile?.avatar_url}
                   name={user?.profile?.display_name || user?.name}
                   size="lg"
                 />
-                <h2 className="mt-4 text-lg font-semibold text-[#F1F5F9]">
+                <h2 className="mt-4 text-lg font-bold text-[var(--jilie-text)]">
                   {user?.profile?.display_name || user?.name}
                 </h2>
-                <p className="text-sm text-[#94A3B8]">@{user?.username}</p>
-                <p className="mt-1 text-xs text-[#94A3B8]">{user?.email}</p>
+                <p className="text-sm text-[var(--jilie-text-muted)]">@{user?.username}</p>
+                <p className="mt-1 text-xs text-[var(--jilie-text-muted)]">{user?.email}</p>
               </div>
 
               <div className="mt-6 flex flex-col gap-2">
@@ -258,23 +261,26 @@ export function ProfilePage() {
                     type="button"
                     disabled={avatarBusy}
                     onClick={handleDeleteAvatar}
-                    className="min-h-[44px] w-full rounded-full border border-[#263B63] px-4 text-sm font-semibold text-[#CBD5E1] hover:border-[#DC2626] hover:text-[#FCA5A5] disabled:opacity-60"
+                    className="min-h-[44px] w-full rounded-full border border-[var(--jilie-border-strong)] px-4 text-sm font-semibold text-[var(--jilie-text-secondary)] hover:border-[#DC2626] hover:text-[#DC2626] disabled:opacity-60"
                   >
                     Hapus Foto
                   </button>
                 )}
               </div>
-              <p className="mt-3 text-center text-xs text-[#94A3B8]">Format JPG, PNG, atau WEBP. Maksimal 2 MB.</p>
+              <p className="mt-3 text-center text-xs text-[var(--jilie-text-muted)]">Format JPG, PNG, atau WEBP. Maksimal 2 MB.</p>
             </div>
           </aside>
 
           <section className="lg:col-span-8">
-            <form onSubmit={handleSaveProfile} className="space-y-5 rounded-2xl border border-[#1E2C47] bg-[#0E1525] p-6">
-              <h2 className="text-lg font-semibold text-[#F1F5F9]">Detail Profil & Lokasi</h2>
+            <form
+              onSubmit={handleSaveProfile}
+              className="space-y-5 rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm"
+            >
+              <h2 className="text-lg font-bold text-[var(--jilie-text)]">Detail Profil & Lokasi</h2>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="prof-display" className="block text-sm font-medium text-[#E2E8F0]">
+                  <label htmlFor="prof-display" className="block text-sm font-semibold text-[var(--jilie-text)]">
                     Nama Tampilan (terlihat oleh partner)
                   </label>
                   <input
@@ -283,11 +289,11 @@ export function ProfilePage() {
                     required
                     value={form.display_name}
                     onChange={(e) => setForm((p) => ({ ...p, display_name: e.target.value }))}
-                    className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3.5 text-sm text-[#F1F5F9]"
+                    className={fieldClass}
                   />
                 </div>
                 <div>
-                  <label htmlFor="prof-username" className="block text-sm font-medium text-[#E2E8F0]">
+                  <label htmlFor="prof-username" className="block text-sm font-semibold text-[var(--jilie-text)]">
                     Username
                   </label>
                   <input
@@ -296,14 +302,14 @@ export function ProfilePage() {
                     required
                     value={form.username}
                     onChange={(e) => setForm((p) => ({ ...p, username: e.target.value }))}
-                    className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3.5 text-sm text-[#F1F5F9]"
+                    className={fieldClass}
                   />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="prof-name" className="block text-sm font-medium text-[#E2E8F0]">
+                  <label htmlFor="prof-name" className="block text-sm font-semibold text-[var(--jilie-text)]">
                     Nama Akun
                   </label>
                   <input
@@ -312,18 +318,18 @@ export function ProfilePage() {
                     required
                     value={form.name}
                     onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                    className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3.5 text-sm text-[#F1F5F9]"
+                    className={fieldClass}
                   />
                 </div>
                 <div>
-                  <label htmlFor="prof-gender" className="block text-sm font-medium text-[#E2E8F0]">
+                  <label htmlFor="prof-gender" className="block text-sm font-semibold text-[var(--jilie-text)]">
                     Gender
                   </label>
                   <select
                     id="prof-gender"
                     value={form.gender}
                     onChange={(e) => setForm((p) => ({ ...p, gender: e.target.value }))}
-                    className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9]"
+                    className={fieldClass}
                   >
                     <option value="prefer_not_to_say">Tidak ingin menyebutkan</option>
                     <option value="male">Laki-laki</option>
@@ -334,7 +340,7 @@ export function ProfilePage() {
               </div>
 
               <div>
-                <label htmlFor="prof-bio" className="block text-sm font-medium text-[#E2E8F0]">
+                <label htmlFor="prof-bio" className="block text-sm font-semibold text-[var(--jilie-text)]">
                   Bio Singkat
                 </label>
                 <textarea
@@ -344,13 +350,13 @@ export function ProfilePage() {
                   value={form.bio}
                   onChange={(e) => setForm((p) => ({ ...p, bio: e.target.value }))}
                   placeholder="Minat obrolan atau bahasa yang Anda gunakan"
-                  className="mt-1.5 w-full rounded-xl border border-[#263B63] bg-[#080E1C] p-3 text-sm text-[#F8FAFC] placeholder-[#94A3B8]"
+                  className="mt-1.5 w-full rounded-xl border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] p-3 text-sm text-[var(--jilie-text)] placeholder-[var(--jilie-text-muted)]"
                 />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label htmlFor="prof-country" className="block text-sm font-medium text-[#E2E8F0]">
+                  <label htmlFor="prof-country" className="block text-sm font-semibold text-[var(--jilie-text)]">
                     Negara
                   </label>
                   <select
@@ -366,7 +372,7 @@ export function ProfilePage() {
                         city_id: '',
                       }))
                     }
-                    className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9]"
+                    className={fieldClass}
                   >
                     <option value="">Pilih negara</option>
                     {countries.map((c) => (
@@ -377,7 +383,7 @@ export function ProfilePage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="prof-province" className="block text-sm font-medium text-[#E2E8F0]">
+                  <label htmlFor="prof-province" className="block text-sm font-semibold text-[var(--jilie-text)]">
                     Provinsi
                   </label>
                   <select
@@ -391,7 +397,7 @@ export function ProfilePage() {
                         city_id: '',
                       }))
                     }
-                    className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9] disabled:opacity-50"
+                    className={fieldClass}
                   >
                     <option value="">Pilih provinsi</option>
                     {provinces.map((prov) => (
@@ -402,7 +408,7 @@ export function ProfilePage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="prof-city" className="block text-sm font-medium text-[#E2E8F0]">
+                  <label htmlFor="prof-city" className="block text-sm font-semibold text-[var(--jilie-text)]">
                     Kabupaten / Kota
                   </label>
                   <select
@@ -410,7 +416,7 @@ export function ProfilePage() {
                     disabled={!form.province_id || loadingCities}
                     value={form.city_id}
                     onChange={(e) => setForm((p) => ({ ...p, city_id: e.target.value }))}
-                    className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9] disabled:opacity-50"
+                    className={fieldClass}
                   >
                     <option value="">Pilih kab/kota</option>
                     {cities.map((city) => (
@@ -423,14 +429,14 @@ export function ProfilePage() {
               </div>
 
               <div>
-                <label htmlFor="prof-scope" className="block text-sm font-medium text-[#E2E8F0]">
+                <label htmlFor="prof-scope" className="block text-sm font-semibold text-[var(--jilie-text)]">
                   Cakupan Pencarian Default
                 </label>
                 <select
                   id="prof-scope"
                   value={form.preferred_scope}
                   onChange={(e) => setForm((p) => ({ ...p, preferred_scope: e.target.value }))}
-                  className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9]"
+                  className={fieldClass}
                 >
                   <option value="city">Kabupaten / Kota</option>
                   <option value="province">Provinsi</option>
@@ -443,16 +449,16 @@ export function ProfilePage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="min-h-[46px] rounded-full bg-[#1D4ED8] px-7 text-sm font-bold text-white transition-colors hover:bg-[#2563EB] disabled:opacity-60"
+                  className="min-h-[46px] w-full rounded-full bg-[#1D4ED8] px-7 text-sm font-bold text-white transition-colors hover:bg-[#2563EB] disabled:opacity-60 sm:w-auto"
                 >
                   {saving ? 'Menyimpan...' : 'Simpan Perubahan'}
                 </button>
               </div>
             </form>
 
-            <div className="mt-8 rounded-2xl border border-[#1E2C47] bg-[#0E1525] p-6">
-              <h2 className="text-lg font-semibold text-[#F1F5F9]">Riwayat Sesi Video Terakhir</h2>
-              <p className="mt-1 text-xs text-[#94A3B8]">
+            <div className="mt-8 rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm">
+              <h2 className="text-lg font-bold text-[var(--jilie-text)]">Riwayat Sesi Video Terakhir</h2>
+              <p className="mt-1 text-xs text-[var(--jilie-text-muted)]">
                 Hanya menyimpan metadata waktu dan cakupan wilayah. Video dan audio tidak pernah direkam.
               </p>
 
@@ -467,21 +473,21 @@ export function ProfilePage() {
                     description="Riwayat ringkas akan tampil di sini setelah Anda menyelesaikan panggilan pertama."
                   />
                 ) : (
-                  <div className="divide-y divide-[#1A2640]">
+                  <div className="divide-y divide-[var(--jilie-border)]">
                     {sessions.map((item) => (
                       <div key={item.session_uuid} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
                         <div className="flex items-center gap-3">
                           <UserAvatar src={item.partner?.avatar_url} name={item.partner?.display_name} size="sm" />
                           <div>
-                            <p className="font-medium text-[#F1F5F9]">
+                            <p className="font-semibold text-[var(--jilie-text)]">
                               {item.partner?.display_name || 'Pengguna'}
                             </p>
-                            <p className="text-xs text-[#94A3B8]">
+                            <p className="text-xs text-[var(--jilie-text-muted)]">
                               Cakupan: {item.matched_scope} | Status: {item.status}
                             </p>
                           </div>
                         </div>
-                        <span className="font-mono text-xs text-[#93C5FD]">
+                        <span className="font-mono text-xs font-semibold text-[var(--jilie-accent-text)]">
                           {formatDuration(item.duration_seconds)}
                         </span>
                       </div>

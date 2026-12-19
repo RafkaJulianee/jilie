@@ -19,7 +19,7 @@ export function Modal({ open, onClose, title, description, children, maxWidth = 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#04070E]/75 p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#04070E]/75 p-0 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="jilie-modal-title"
@@ -29,7 +29,11 @@ export function Modal({ open, onClose, title, description, children, maxWidth = 
         }
       }}
     >
-      <div className={`w-full ${maxWidth} rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 text-[var(--jilie-text)] shadow-2xl`}>
+      <div
+        style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}
+        className={`max-h-[90dvh] w-full overflow-y-auto ${maxWidth} rounded-t-[26px] border-t border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-5 pt-4 text-[var(--jilie-text)] shadow-2xl sm:rounded-[24px] sm:border sm:p-6`}
+      >
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--jilie-border-strong)] sm:hidden" aria-hidden="true" />
         <div className="flex items-start justify-between gap-4 border-b border-[var(--jilie-border)] pb-4">
           <div>
             <h2 id="jilie-modal-title" className="text-lg font-bold text-[var(--jilie-text)]">

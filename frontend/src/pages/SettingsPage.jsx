@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { authApi, profileApi, safetyApi } from '../api/services';
 import { extractApiError } from '../api/client';
 import { useRegions } from '../hooks/useRegions';
@@ -11,10 +12,10 @@ function ToggleRow({ id, label, description, checked, onChange, disabled }) {
   return (
     <div className="flex items-center justify-between gap-4 py-4">
       <div>
-        <label htmlFor={id} className="block text-sm font-medium text-[#F1F5F9]">
+        <label htmlFor={id} className="block text-sm font-semibold text-[var(--jilie-text)]">
           {label}
         </label>
-        <p className="mt-0.5 text-xs text-[#94A3B8]">{description}</p>
+        <p className="mt-0.5 text-xs text-[var(--jilie-text-muted)]">{description}</p>
       </div>
       <button
         id={id}
@@ -24,11 +25,11 @@ function ToggleRow({ id, label, description, checked, onChange, disabled }) {
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors ${
-          checked ? 'border-[#2563EB] bg-[#2563EB]' : 'border-[#334155] bg-[#162035]'
+          checked ? 'border-[#1D4ED8] bg-[#1D4ED8]' : 'border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)]'
         }`}
       >
         <span
-          className={`inline-block h-5 w-5 transform rounded-full bg-white transition-transform ${
+          className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
             checked ? 'translate-x-6' : 'translate-x-1'
           }`}
         />
@@ -39,6 +40,7 @@ function ToggleRow({ id, label, description, checked, onChange, disabled }) {
 
 export function SettingsPage() {
   const { user, setUser } = useAuth();
+  const { theme, setTheme } = useTheme();
   const [privacy, setPrivacy] = useState({
     show_country: true,
     show_province: true,
@@ -153,20 +155,22 @@ export function SettingsPage() {
 
   const checks = user?.video_chat_eligibility?.checks || {};
   const needsSafetyGate = !checks.age_verified || !checks.safety_policy_accepted || !checks.location_configured;
+  const fieldClass =
+    'mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-3 text-base text-[var(--jilie-text)] disabled:opacity-50 sm:text-sm';
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-12">
-        <div className="border-b border-[#18243E] pb-6">
-          <h1 className="text-3xl font-extrabold text-[#F8FAFC]">
+      <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8 lg:py-12">
+        <div className="border-b border-[var(--jilie-border)] pb-6">
+          <h1 className="text-3xl font-extrabold text-[var(--jilie-text)]">
             Pengaturan{' '}
-            <span className="relative inline-block font-serif-accent font-normal text-[#60A5FA]">
-              Privasi & Keamanan
+            <span className="relative inline-block font-serif-accent font-normal text-[var(--jilie-accent-text)]">
+              Tampilan & Privasi
               <SquiggleUnderline color="#FACC15" className="absolute -bottom-1.5 left-0 h-2.5 w-full" />
             </span>
           </h1>
-          <p className="mt-2 text-sm text-[#CBD5E1]">
-            Atur informasi wilayah yang terlihat oleh lawan bicara, fitur text chat, dan daftar pengguna diblokir.
+          <p className="mt-2 text-sm text-[var(--jilie-text-secondary)]">
+            Atur tema warna gelap/terang, informasi wilayah yang terlihat oleh lawan bicara, text chat, dan daftar blokir.
           </p>
         </div>
 
@@ -176,12 +180,62 @@ export function SettingsPage() {
         </div>
 
         <div className="mt-8 space-y-8">
-          <section className="rounded-2xl border border-[#1E2C47] bg-[#0E1525] p-6">
-            <h2 className="text-lg font-semibold text-[#F1F5F9]">Privasi Wilayah & Interaksi</h2>
-            <p className="mt-1 text-xs text-[#94A3B8]">
+          <section className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm">
+            <h2 className="text-lg font-bold text-[var(--jilie-text)]">Tema Tampilan</h2>
+            <p className="mt-1 text-xs text-[var(--jilie-text-muted)]">
+              Pilih tampilan gelap (Midnight Blue) atau terang (Ice White Blue). Perubahan langsung diterapkan di semua halaman.
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                aria-pressed={theme === 'dark'}
+                onClick={() => setTheme('dark')}
+                className={`flex min-h-[64px] items-center justify-between rounded-2xl border-2 px-4 py-3 text-left transition-all ${
+                  theme === 'dark'
+                    ? 'border-[#2563EB] bg-[#070C18] text-white'
+                    : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text)] hover:border-[#2563EB]'
+                }`}
+              >
+                <div>
+                  <p className="text-sm font-bold">Mode Gelap</p>
+                  <p className={`text-xs ${theme === 'dark' ? 'text-[#93C5FD]' : 'text-[var(--jilie-text-muted)]'}`}>
+                    Midnight Navy & Biru Kobalt
+                  </p>
+                </div>
+                {theme === 'dark' && (
+                  <span className="rounded-full bg-[#FACC15] px-2.5 py-0.5 text-xs font-bold text-[#091229]">Aktif</span>
+                )}
+              </button>
+
+              <button
+                type="button"
+                aria-pressed={theme === 'light'}
+                onClick={() => setTheme('light')}
+                className={`flex min-h-[64px] items-center justify-between rounded-2xl border-2 px-4 py-3 text-left transition-all ${
+                  theme === 'light'
+                    ? 'border-[#1D4ED8] bg-[#FFFFFF] text-[#091229]'
+                    : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text)] hover:border-[#2563EB]'
+                }`}
+              >
+                <div>
+                  <p className="text-sm font-bold">Mode Terang</p>
+                  <p className={`text-xs ${theme === 'light' ? 'text-[#1D4ED8]' : 'text-[var(--jilie-text-muted)]'}`}>
+                    Ice White & Biru Cerah
+                  </p>
+                </div>
+                {theme === 'light' && (
+                  <span className="rounded-full bg-[#1D4ED8] px-2.5 py-0.5 text-xs font-bold text-white">Aktif</span>
+                )}
+              </button>
+            </div>
+          </section>
+
+          <section className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm">
+            <h2 className="text-lg font-bold text-[var(--jilie-text)]">Privasi Wilayah & Interaksi</h2>
+            <p className="mt-1 text-xs text-[var(--jilie-text-muted)]">
               Lokasi profil tetap digunakan oleh sistem pencocokan, tetapi Anda bebas menyembunyikan nama kota dari layar partner.
             </p>
-            <div className="mt-4 divide-y divide-[#1A2640]">
+            <div className="mt-4 divide-y divide-[var(--jilie-border)]">
               <ToggleRow
                 id="toggle-show-country"
                 label="Tampilkan nama negara ke partner"
@@ -218,16 +272,16 @@ export function SettingsPage() {
           </section>
 
           {needsSafetyGate && (
-            <section className="rounded-2xl border border-[#2563EB]/60 bg-[#0F1B33] p-6">
-              <h2 className="text-lg font-semibold text-[#F1F5F9]">Lengkapi Pemeriksaan Usia & Kebijakan Keamanan</h2>
-              <p className="mt-1 text-sm text-[#CBD5E1]">
+            <section className="rounded-[24px] border-2 border-[#2563EB] bg-[var(--jilie-surface)] p-6 shadow-sm">
+              <h2 className="text-lg font-bold text-[var(--jilie-text)]">Lengkapi Pemeriksaan Usia & Kebijakan Keamanan</h2>
+              <p className="mt-1 text-sm text-[var(--jilie-text-secondary)]">
                 Diperlukan sebelum akun Anda dapat menggunakan ruang video chat.
               </p>
 
               <form onSubmit={handleCompleteSafety} className="mt-5 space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="safety-dob" className="block text-sm font-medium text-[#E2E8F0]">
+                    <label htmlFor="safety-dob" className="block text-sm font-semibold text-[var(--jilie-text)]">
                       Tanggal Lahir (Minimal 18 Tahun)
                     </label>
                     <input
@@ -236,11 +290,11 @@ export function SettingsPage() {
                       required
                       value={safetyForm.date_of_birth}
                       onChange={(e) => setSafetyForm((p) => ({ ...p, date_of_birth: e.target.value }))}
-                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9]"
+                      className={fieldClass}
                     />
                   </div>
                   <div>
-                    <label htmlFor="safety-country" className="block text-sm font-medium text-[#E2E8F0]">
+                    <label htmlFor="safety-country" className="block text-sm font-semibold text-[var(--jilie-text)]">
                       Negara Profil
                     </label>
                     <select
@@ -250,7 +304,7 @@ export function SettingsPage() {
                       onChange={(e) =>
                         setSafetyForm((p) => ({ ...p, country_id: e.target.value, province_id: '', city_id: '' }))
                       }
-                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9]"
+                      className={fieldClass}
                     >
                       <option value="">Pilih negara</option>
                       {countries.map((c) => (
@@ -264,7 +318,7 @@ export function SettingsPage() {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="safety-province" className="block text-sm font-medium text-[#E2E8F0]">
+                    <label htmlFor="safety-province" className="block text-sm font-semibold text-[var(--jilie-text)]">
                       Provinsi
                     </label>
                     <select
@@ -272,7 +326,7 @@ export function SettingsPage() {
                       disabled={!safetyForm.country_id}
                       value={safetyForm.province_id}
                       onChange={(e) => setSafetyForm((p) => ({ ...p, province_id: e.target.value, city_id: '' }))}
-                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9] disabled:opacity-50"
+                      className={fieldClass}
                     >
                       <option value="">Pilih provinsi</option>
                       {provinces.map((prov) => (
@@ -283,7 +337,7 @@ export function SettingsPage() {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="safety-city" className="block text-sm font-medium text-[#E2E8F0]">
+                    <label htmlFor="safety-city" className="block text-sm font-semibold text-[var(--jilie-text)]">
                       Kabupaten / Kota
                     </label>
                     <select
@@ -291,7 +345,7 @@ export function SettingsPage() {
                       disabled={!safetyForm.province_id}
                       value={safetyForm.city_id}
                       onChange={(e) => setSafetyForm((p) => ({ ...p, city_id: e.target.value }))}
-                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#26385C] bg-[#0A101D] px-3 text-sm text-[#F1F5F9] disabled:opacity-50"
+                      className={fieldClass}
                     >
                       <option value="">Pilih kab/kota</option>
                       {cities.map((city) => (
@@ -303,13 +357,13 @@ export function SettingsPage() {
                   </div>
                 </div>
 
-                <label className="flex items-start gap-3 text-sm text-[#E2E8F0]">
+                <label className="flex items-start gap-3 text-sm text-[var(--jilie-text-secondary)]">
                   <input
                     type="checkbox"
                     required
                     checked={safetyForm.accept_safety_policy}
                     onChange={(e) => setSafetyForm((p) => ({ ...p, accept_safety_policy: e.target.checked }))}
-                    className="mt-1 h-5 w-5 shrink-0 accent-[#2563EB]"
+                    className="mt-1 h-5 w-5 shrink-0 accent-[#1D4ED8]"
                   />
                   <span>Saya berusia 18 tahun ke atas dan menyetujui aturan keamanan serta moderasi Jilie.</span>
                 </label>
@@ -317,7 +371,7 @@ export function SettingsPage() {
                 <button
                   type="submit"
                   disabled={savingSafety}
-                  className="min-h-[44px] rounded-lg bg-[#2563EB] px-5 text-sm font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-60"
+                  className="min-h-[44px] w-full rounded-full bg-[#1D4ED8] px-6 text-sm font-bold text-white hover:bg-[#2563EB] disabled:opacity-60 sm:w-auto"
                 >
                   {savingSafety ? 'Menyimpan...' : 'Simpan Verifikasi Keamanan'}
                 </button>
@@ -325,9 +379,9 @@ export function SettingsPage() {
             </section>
           )}
 
-          <section className="rounded-2xl border border-[#1E2C47] bg-[#0E1525] p-6">
-            <h2 className="text-lg font-semibold text-[#F1F5F9]">Daftar Pengguna Diblokir</h2>
-            <p className="mt-1 text-xs text-[#94A3B8]">
+          <section className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm">
+            <h2 className="text-lg font-bold text-[var(--jilie-text)]">Daftar Pengguna Diblokir</h2>
+            <p className="mt-1 text-xs text-[var(--jilie-text-muted)]">
               Pengguna pada daftar ini tidak akan pernah dipasangkan kembali dengan Anda di semua cakupan wilayah.
             </p>
 
@@ -340,14 +394,14 @@ export function SettingsPage() {
                   description="Anda belum memblokir pengguna mana pun."
                 />
               ) : (
-                <div className="divide-y divide-[#1A2640]">
+                <div className="divide-y divide-[var(--jilie-border)]">
                   {blocks.map((item) => (
                     <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 py-3.5">
                       <div className="flex items-center gap-3">
                         <UserAvatar src={item.avatar_url} name={item.display_name} size="sm" />
                         <div>
-                          <p className="text-sm font-medium text-[#F1F5F9]">{item.display_name}</p>
-                          <p className="text-xs text-[#94A3B8]">
+                          <p className="text-sm font-semibold text-[var(--jilie-text)]">{item.display_name}</p>
+                          <p className="text-xs text-[var(--jilie-text-muted)]">
                             @{item.username} {item.reason ? `| ${item.reason}` : ''}
                           </p>
                         </div>
@@ -355,7 +409,7 @@ export function SettingsPage() {
                       <button
                         type="button"
                         onClick={() => handleUnblock(item.blocked_user_id)}
-                        className="min-h-[44px] rounded-lg border border-[#26385C] px-3.5 text-xs font-medium text-[#CBD5E1] hover:border-[#3B82F6] hover:text-white"
+                        className="min-h-[44px] rounded-full border border-[var(--jilie-border-strong)] px-4 text-xs font-semibold text-[var(--jilie-text)] hover:border-[#2563EB]"
                       >
                         Buka blokir
                       </button>
