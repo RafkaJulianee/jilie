@@ -10,9 +10,9 @@ export const config = {
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean),
-  matchTimeoutMs: Number(process.env.MATCH_TIMEOUT_MS || 45000),
+  matchTimeoutMs: Number(process.env.MATCH_TIMEOUT_MS || 30000),
   reconnectGraceMs: Number(process.env.RECONNECT_GRACE_MS || 6000),
-  skipCooldownMs: Number(process.env.SKIP_COOLDOWN_MS || 15000),
-  repeatFallbackWaitMs: Number(process.env.REPEAT_FALLBACK_WAIT_MS || 5000),
+  skipCooldownMs: Number(process.env.SKIP_COOLDOWN_MS || 5000),
+  repeatFallbackWaitMs: Number(process.env.REPEAT_FALLBACK_WAIT_MS || 1500),
   recentPartnerWindowMs: Number(process.env.RECENT_PARTNER_WINDOW_MS || 600000),
 };

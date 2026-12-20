@@ -165,6 +165,9 @@ export function useVideoChatEngine({ token, user, enabled }) {
       setStatus('connecting');
 
       const rtcConfig = await loadIceConfig();
+      if (sessionUuidRef.current !== session_uuid || isStoppedRef.current) {
+        return;
+      }
       const pc = new RTCPeerConnection(rtcConfig);
       pcRef.current = pc;
 
@@ -281,6 +284,7 @@ export function useVideoChatEngine({ token, user, enabled }) {
     socket.on('connect', () => {
       setSocketConnected(true);
       setError('');
+      void loadIceConfig();
     });
 
     socket.on('presence:stats', (payload) => {
@@ -431,11 +435,11 @@ export function useVideoChatEngine({ token, user, enabled }) {
               region: userRegionRef.current,
             });
           }
-        }, 900);
+        }, 150);
 
         skipTransitionTimerRef.current = setTimeout(() => {
           setTransitionMode((current) => (current === 'skipped_by_partner' ? null : current));
-        }, 1600);
+        }, 650);
         return;
       }
 
@@ -483,6 +487,7 @@ export function useVideoChatEngine({ token, user, enabled }) {
     resetSessionState,
     cleanupPeerConnection,
     clearTransitionTimers,
+    loadIceConfig,
   ]);
 
   const startMatching = useCallback(
@@ -501,7 +506,7 @@ export function useVideoChatEngine({ token, user, enabled }) {
         return;
       }
 
-      await loadIceConfig();
+      void loadIceConfig();
       socket.emit('queue:join', {
         scope,
         region: userRegionRef.current,
@@ -532,7 +537,7 @@ export function useVideoChatEngine({ token, user, enabled }) {
 
       skipTransitionTimerRef.current = setTimeout(() => {
         setTransitionMode((current) => (current === 'skipping_self' ? null : current));
-      }, 1100);
+      }, 500);
     },
     [cleanupPeerConnection, clearTransitionTimers]
   );

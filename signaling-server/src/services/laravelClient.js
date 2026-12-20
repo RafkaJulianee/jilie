@@ -1,6 +1,6 @@
 import { config } from '../config/env.js';
 
-async function internalRequest(method, path, body = null) {
+async function internalRequest(method, path, body = null, timeoutMs = 15000) {
   const response = await fetch(`${config.laravelApiUrl}${path}`, {
     method,
     headers: {
@@ -9,7 +9,7 @@ async function internalRequest(method, path, body = null) {
       'X-Internal-Secret': config.internalApiSecret,
     },
     body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(5000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
 
   const data = await response.json().catch(() => ({}));

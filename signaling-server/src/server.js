@@ -78,11 +78,25 @@ async function finalizeMatchPair(pair) {
   }
 
   try {
-    const created = await laravelClient.createSession({
-      userOneId: userOne.userId,
-      userTwoId: userTwo.userId,
-      matchedScope,
-    });
+    let created;
+    try {
+      created = await laravelClient.createSession({
+        userOneId: userOne.userId,
+        userTwoId: userTwo.userId,
+        matchedScope,
+      });
+    } catch (firstErr) {
+      // Retry once if the single-threaded local PHP server was briefly busy.
+      if (firstErr?.name === 'TimeoutError' || /timeout|aborted/i.test(String(firstErr?.message || ''))) {
+        created = await laravelClient.createSession({
+          userOneId: userOne.userId,
+          userTwoId: userTwo.userId,
+          matchedScope,
+        });
+      } else {
+        throw firstErr;
+      }
+    }
 
     const session = sessionManager.create({
       sessionUuid: created.session_uuid,
@@ -146,20 +160,15 @@ async function terminateActiveSession(sessionUuid, { endedByUserId = null, reaso
     });
   }
 
-  await laravelClient.endSession(sessionUuid, {
+  broadcastPresenceStats();
+
+  // Persist session termination asynchronously without flooding Laravel with duplicate status PATCHes.
+  void laravelClient.endSession(sessionUuid, {
     endedByUserId,
     endReason: reason,
     failed,
-  });
+  }).catch(() => {});
 
-  if (socketOne) {
-    await laravelClient.updateUserStatus(session.userOneId, { status: 'online', socket_id: socketOne.id });
-  }
-  if (socketTwo) {
-    await laravelClient.updateUserStatus(session.userTwoId, { status: 'online', socket_id: socketTwo.id });
-  }
-
-  broadcastPresenceStats();
   return session;
 }
 
@@ -192,6 +201,7 @@ app.post('/internal/kick-user', verifyInternalSecret, async (req, res) => {
 
   userSockets.delete(userId);
   userContexts.delete(userId);
+  broadcastPresenceStats();
   return res.json({ ok: true });
 });
 
@@ -335,11 +345,6 @@ io.on('connection', (socket) => {
 
     socket.emit('queue:joined', { scope });
     broadcastPresenceStats();
-    void laravelClient.updateUserStatus(userId, {
-      status: 'searching',
-      active_scope: scope,
-      socket_id: socket.id,
-    });
 
     const pair = matchingEngine.findMatchFor(userId);
     if (pair) {
@@ -355,11 +360,6 @@ io.on('connection', (socket) => {
       return;
     }
     socket.emit('queue:scope_updated', { scope });
-    void laravelClient.updateUserStatus(userId, {
-      status: 'searching',
-      active_scope: scope,
-      socket_id: socket.id,
-    });
 
     const pair = matchingEngine.findMatchFor(userId);
     if (pair) {
@@ -367,14 +367,14 @@ io.on('connection', (socket) => {
     }
   });
 
-  socket.on('queue:leave', async () => {
+  socket.on('queue:leave', () => {
     matchingEngine.dequeue(userId);
     socket.emit('queue:left');
     broadcastPresenceStats();
-    await laravelClient.updateUserStatus(userId, {
+    void laravelClient.updateUserStatus(userId, {
       status: 'online',
       socket_id: socket.id,
-    });
+    }).catch(() => {});
   });
 
   socket.on('webrtc:offer', ({ session_uuid, sdp } = {}) => {
@@ -420,7 +420,7 @@ io.on('connection', (socket) => {
   socket.on('session:next', async (payload = {}) => {
     const now = Date.now();
     const lastNext = nextActionTimestamps.get(userId) || 0;
-    if (now - lastNext < 1500) {
+    if (now - lastNext < 500) {
       socket.emit('queue:error', { message: 'Tunggu sebentar sebelum beralih ke partner berikutnya.' });
       return;
     }
@@ -452,11 +452,6 @@ io.on('connection', (socket) => {
 
     socket.emit('queue:joined', { scope });
     broadcastPresenceStats();
-    void laravelClient.updateUserStatus(userId, {
-      status: 'searching',
-      active_scope: scope,
-      socket_id: socket.id,
-    });
 
     const pair = matchingEngine.findMatchFor(userId);
     if (pair) {
@@ -474,10 +469,11 @@ io.on('connection', (socket) => {
       });
     } else {
       socket.emit('queue:left');
-      await laravelClient.updateUserStatus(userId, {
+      broadcastPresenceStats();
+      void laravelClient.updateUserStatus(userId, {
         status: 'online',
         socket_id: socket.id,
-      });
+      }).catch(() => {});
     }
   });
 

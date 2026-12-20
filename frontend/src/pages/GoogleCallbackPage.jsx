@@ -17,10 +17,15 @@ export function GoogleCallbackPage() {
 
     setToken(token);
     refreshUser().then((user) => {
-      if (user) {
+      if (!user) {
+        navigate('/login?oauth_error=google_failed', { replace: true });
+        return;
+      }
+
+      if (user.video_chat_eligibility?.eligible) {
         navigate('/chat', { replace: true });
       } else {
-        navigate('/login?oauth_error=google_failed', { replace: true });
+        navigate('/settings', { replace: true });
       }
     });
   }, [searchParams, setToken, refreshUser, navigate]);

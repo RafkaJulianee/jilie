@@ -37,21 +37,24 @@ html.dark {
   --jilie-stamp-stroke: #2B426E;
   --jilie-stamp-text: #93C5FD;
   --jilie-bubble-partner-bg: #142038;
+  --jilie-ink: #3B558A;
+  --jilie-card-blue: #162B5A;
+  --jilie-card-blue-text: #EFF6FF;
 }
 
 html.light {
   color-scheme: light;
-  --jilie-bg: #F4F7FE;
+  --jilie-bg: #F9F8F6;
   --jilie-surface: #FFFFFF;
-  --jilie-surface-alt: #EAF1FC;
-  --jilie-surface-hover: #DBEAFE;
-  --jilie-header-bg: rgba(255, 255, 255, 0.92);
-  --jilie-footer-bg: #E8EFFC;
-  --jilie-border: #CBD8EE;
+  --jilie-surface-alt: #F1F5FB;
+  --jilie-surface-hover: #E3ECFA;
+  --jilie-header-bg: rgba(249, 248, 246, 0.92);
+  --jilie-footer-bg: #F0F3F8;
+  --jilie-border: #D5DFEE;
   --jilie-border-strong: #94B4E8;
-  --jilie-text: #091229;
-  --jilie-text-secondary: #334155;
-  --jilie-text-muted: #475569;
+  --jilie-text: #111827;
+  --jilie-text-secondary: #374151;
+  --jilie-text-muted: #4B5563;
   --jilie-accent-text: #1D4ED8;
   --jilie-gold-text: #B45309;
   --jilie-accent-soft-bg: #DBEAFE;
@@ -69,6 +72,9 @@ html.light {
   --jilie-stamp-stroke: #94B4E8;
   --jilie-stamp-text: #1D4ED8;
   --jilie-bubble-partner-bg: #EAF1FC;
+  --jilie-ink: #111827;
+  --jilie-card-blue: #C7DBFE;
+  --jilie-card-blue-text: #111827;
 }
 
 @layer base {
@@ -146,6 +152,15 @@ html.light {
   }
 }
 
+@keyframes jilie-orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
 @keyframes jilie-stage-enter {
   0% {
     opacity: 0;
@@ -199,7 +214,11 @@ html.light {
 }
 
 .animate-jilie-orbit {
-  animation: jilie-orbit-spin 2.2s linear infinite;
+  animation: jilie-orbit-spin 0.95s linear infinite;
+}
+
+.animate-jilie-orbit-reverse {
+  animation: jilie-orbit-spin-reverse 1.6s linear infinite;
 }
 
 .animate-jilie-stage-enter {

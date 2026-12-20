@@ -32,10 +32,10 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
   const showMobileBottomNav = isAuthenticated && !hideFooter;
 
   const navLinkClass = ({ isActive }) =>
-    `inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-all ${
+    `inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 text-sm font-semibold transition-colors ${
       isActive
-        ? 'border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
-        : 'border-[var(--jilie-border)] bg-[var(--jilie-surface)] text-[var(--jilie-text-secondary)] hover:border-[#2563EB] hover:text-[var(--jilie-text)]'
+        ? 'text-[var(--jilie-accent-text)] underline decoration-2 underline-offset-8'
+        : 'text-[var(--jilie-text-secondary)] hover:text-[var(--jilie-text)]'
     }`;
 
   const bottomNavClass = ({ isActive }) =>
@@ -96,13 +96,13 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
                 </NavLink>
                 <a
                   href="#fitur-jilie"
-                  className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-4 text-sm font-semibold text-[var(--jilie-text-secondary)] transition-colors hover:border-[#2563EB] hover:text-[var(--jilie-text)]"
+                  className="inline-flex min-h-[40px] items-center rounded-lg px-3 text-sm font-semibold text-[var(--jilie-text-secondary)] transition-colors hover:text-[var(--jilie-text)]"
                 >
                   Fitur
                 </a>
                 <a
                   href="#cakupan-wilayah"
-                  className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-4 text-sm font-semibold text-[var(--jilie-text-secondary)] transition-colors hover:border-[#2563EB] hover:text-[var(--jilie-text)]"
+                  className="inline-flex min-h-[40px] items-center rounded-lg px-3 text-sm font-semibold text-[var(--jilie-text-secondary)] transition-colors hover:text-[var(--jilie-text)]"
                 >
                   Wilayah
                 </a>
@@ -152,19 +152,12 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
                 </button>
               </div>
             ) : (
-              <div className="hidden items-center gap-2.5 md:flex">
+              <div className="hidden items-center gap-2 md:flex">
                 <Link
                   to="/login"
-                  className="inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-semibold text-[var(--jilie-text-secondary)] transition-colors hover:text-[var(--jilie-text)]"
+                  className="inline-flex min-h-[40px] items-center rounded-xl border-[1.5px] border-[var(--jilie-ink)] bg-[#2563EB] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
                 >
-                  Masuk
-                </Link>
-                <Link
-                  to="/register"
-                  className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[#1D4ED8] py-1 pl-5 pr-1.5 text-sm font-semibold text-white transition-colors hover:bg-[#2563EB]"
-                >
-                  <span>Buat Akun</span>
-                  <ArrowCircleIcon bgClass="bg-white text-[#091229]" />
+                  Masuk dengan Google
                 </Link>
               </div>
             )}
@@ -233,16 +226,12 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
                   <NavLink to="/" end onClick={() => setMobileOpen(false)} className={navLinkClass}>
                     Beranda
                   </NavLink>
-                  <NavLink to="/login" onClick={() => setMobileOpen(false)} className={navLinkClass}>
-                    Masuk
-                  </NavLink>
                   <Link
-                    to="/register"
+                    to="/login"
                     onClick={() => setMobileOpen(false)}
-                    className="mt-1 inline-flex min-h-[48px] items-center justify-between rounded-full bg-[#1D4ED8] py-1 pl-5 pr-1.5 text-sm font-bold text-white"
+                    className="mt-1 inline-flex min-h-[46px] items-center justify-center rounded-xl border-[1.5px] border-[var(--jilie-ink)] bg-[#2563EB] px-5 text-sm font-bold text-white"
                   >
-                    <span>Buat Akun Jilie</span>
-                    <ArrowCircleIcon bgClass="bg-white text-[#091229]" />
+                    Masuk dengan Google
                   </Link>
                 </>
               )}
