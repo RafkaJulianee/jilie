@@ -422,24 +422,24 @@ export function useVideoChatEngine({ token, user, enabled }) {
         return;
       }
 
-      if (!ended_by_self && reason === 'next' && !isStoppedRef.current && localStreamRef.current) {
+      const shouldAutoSearch =
+        !ended_by_self &&
+        ['next', 'stop', 'disconnect'].includes(reason) &&
+        !isStoppedRef.current &&
+        Boolean(localStreamRef.current);
+
+      if (shouldAutoSearch) {
         clearTransitionTimers();
         resetSessionState('searching');
-        setTransitionMode('skipped_by_partner');
+        setTransitionMode(null);
         setNotice('');
 
-        autoRequeueTimerRef.current = setTimeout(() => {
-          if (!isStoppedRef.current && socketRef.current?.connected && localStreamRef.current) {
-            socketRef.current.emit('queue:join', {
-              scope: activeScopeRef.current,
-              region: userRegionRef.current,
-            });
-          }
-        }, 150);
-
-        skipTransitionTimerRef.current = setTimeout(() => {
-          setTransitionMode((current) => (current === 'skipped_by_partner' ? null : current));
-        }, 650);
+        if (socketRef.current?.connected) {
+          socketRef.current.emit('queue:join', {
+            scope: activeScopeRef.current,
+            region: userRegionRef.current,
+          });
+        }
         return;
       }
 
