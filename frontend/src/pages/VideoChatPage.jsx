@@ -757,25 +757,23 @@ export function VideoChatPage() {
 
                   {isSkippingTransition ? (
                     <div key={transitionMode} role="status" aria-live="polite" className="animate-jilie-stage-enter relative z-10 mx-auto max-w-sm">
-                      <div className="relative mx-auto flex h-20 w-20 items-center justify-center sm:h-24 sm:w-24">
+                      <div className="relative mx-auto flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28">
                         <span
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-full border-4 border-[var(--jilie-border)]"
+                          className="absolute inset-0 rounded-full border-[6px] border-[var(--jilie-border)] opacity-60"
                         />
                         <span
                           aria-hidden="true"
-                          className={`absolute inset-0 rounded-full border-4 border-transparent animate-jilie-orbit ${
-                            transitionMode === 'skipped_by_partner'
-                              ? 'border-t-[#FACC15] border-r-[#FACC15]/60'
-                              : 'border-t-[#2563EB] border-r-[#60A5FA]/60'
+                          className={`absolute inset-0 rounded-full ${
+                            transitionMode === 'skipped_by_partner' ? 'jilie-ring-spinner-gold' : 'jilie-ring-spinner'
                           }`}
                         />
                         <span
                           aria-hidden="true"
-                          className="absolute inset-2.5 rounded-full border-2 border-transparent border-b-[#60A5FA]/70 animate-jilie-orbit-reverse"
+                          className="absolute inset-3 rounded-full border-2 border-dashed border-[#60A5FA]/50 animate-jilie-orbit-reverse"
                         />
                         <NextIcon
-                          className={`h-6 w-6 sm:h-7 sm:w-7 ${
+                          className={`h-7 w-7 sm:h-8 sm:w-8 ${
                             transitionMode === 'skipped_by_partner' ? 'text-[var(--jilie-gold-text)]' : 'text-[var(--jilie-accent-text)]'
                           }`}
                         />
@@ -815,20 +813,20 @@ export function VideoChatPage() {
                     </div>
                   ) : isSearching ? (
                     <div role="status" aria-live="polite" className="animate-jilie-stage-enter relative z-10 mx-auto max-w-sm">
-                      <div className="relative mx-auto flex h-20 w-20 items-center justify-center sm:h-24 sm:w-24">
+                      <div className="relative mx-auto flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28">
                         <span
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-full border-4 border-[var(--jilie-border)]"
+                          className="absolute inset-0 rounded-full border-[6px] border-[var(--jilie-border)] opacity-60"
                         />
                         <span
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-full border-4 border-transparent border-t-[#2563EB] border-r-[#FACC15] animate-jilie-orbit"
+                          className="jilie-ring-spinner absolute inset-0 rounded-full"
                         />
                         <span
                           aria-hidden="true"
-                          className="absolute inset-2.5 rounded-full border-2 border-transparent border-b-[#60A5FA]/75 animate-jilie-orbit-reverse"
+                          className="absolute inset-3 rounded-full border-2 border-dashed border-[#60A5FA]/50 animate-jilie-orbit-reverse"
                         />
-                        <GlobePinIcon className="h-6 w-6 text-[var(--jilie-accent-text)] sm:h-7 sm:w-7" />
+                        <GlobePinIcon className="h-7 w-7 text-[var(--jilie-accent-text)] sm:h-8 sm:w-8" />
                       </div>
 
                       <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--jilie-border-strong)] bg-[var(--jilie-accent-soft-bg)] px-3 py-0.5 text-[11px] font-semibold text-[var(--jilie-accent-soft-text)] sm:px-3.5 sm:py-1 sm:text-xs">
@@ -868,14 +866,14 @@ export function VideoChatPage() {
                     </div>
                   ) : isConnecting ? (
                     <div role="status" aria-live="polite" className="animate-jilie-stage-enter relative z-10 mx-auto max-w-sm">
-                      <div className="relative mx-auto flex h-20 w-20 items-center justify-center sm:h-24 sm:w-24">
+                      <div className="relative mx-auto flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28">
                         <span
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-full border-4 border-[var(--jilie-border)]"
+                          className="absolute inset-0 rounded-full border-[6px] border-[var(--jilie-border)] opacity-60"
                         />
                         <span
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-full border-4 border-transparent border-t-[#FACC15] border-r-[#2563EB] animate-jilie-orbit"
+                          className="jilie-ring-spinner-gold absolute inset-0 rounded-full"
                         />
                         <UserAvatar src={partner?.avatar_url} name={partner?.display_name} size="md" />
                       </div>
