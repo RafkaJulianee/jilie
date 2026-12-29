@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1')->group(function () {
     Route::get('/health', fn () => response()->json(['status' => 'ok', 'service' => 'jilie-api']));
 
-    Route::prefix('regions')->group(function () {
+    Route::prefix('regions')->middleware('throttle:60,1')->group(function () {
         Route::get('/countries', [RegionController::class, 'countries']);
         Route::get('/countries/{country}/provinces', [RegionController::class, 'provinces']);
         Route::get('/provinces/{province}/cities', [RegionController::class, 'cities']);
@@ -28,10 +28,10 @@ Route::prefix('v1')->group(function () {
     Route::prefix('auth')->group(function () {
         Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:auth');
         Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:auth');
-        Route::get('/google/redirect', [GoogleAuthController::class, 'redirect']);
-        Route::get('/google/callback', [GoogleAuthController::class, 'callback']);
+        Route::get('/google/redirect', [GoogleAuthController::class, 'redirect'])->middleware('throttle:auth');
+        Route::get('/google/callback', [GoogleAuthController::class, 'callback'])->middleware('throttle:auth');
         Route::get('/email/verify/{id}/{hash}', [VerificationController::class, 'verify'])
-            ->middleware('signed')
+            ->middleware(['signed', 'throttle:auth'])
             ->name('api.verification.verify');
     });
 
