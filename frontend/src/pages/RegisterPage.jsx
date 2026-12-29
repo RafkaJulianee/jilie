@@ -80,7 +80,7 @@ export function RegisterPage() {
   };
 
   const inputClass =
-    'mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-3.5 text-base text-[var(--jilie-text)] placeholder-[var(--jilie-text-muted)] focus:border-[#2563EB] sm:text-sm';
+    'mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-3.5 text-base text-[var(--jilie-text)] placeholder-[var(--jilie-text-muted)] focus:border-[#5B4BDB] sm:text-sm';
   const selectClass =
     'mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface)] px-3 text-base text-[var(--jilie-text)] disabled:opacity-50 sm:text-sm';
 
@@ -104,7 +104,7 @@ export function RegisterPage() {
             {devVerifyUrl && (
               <div className="space-y-3">
                 <SuccessBanner message="Akun berhasil dibuat. Verifikasi email diperlukan sebelum masuk ke antrean video chat." />
-                <div className="rounded-2xl border border-[#2563EB]/50 bg-[var(--jilie-accent-soft-bg)] p-4 text-sm text-[var(--jilie-text)]">
+                <div className="rounded-2xl border border-[#5B4BDB]/50 bg-[var(--jilie-accent-soft-bg)] p-4 text-sm text-[var(--jilie-text)]">
                   <p className="font-bold text-[var(--jilie-accent-soft-text)]">Mode Pengembangan Lokal (Mail Log Aktif)</p>
                   <p className="mt-1 text-xs text-[var(--jilie-text-secondary)]">
                     Tautan verifikasi email tercatat di log Laravel. Klik tombol di bawah untuk memverifikasi akun Anda sekarang.
@@ -114,14 +114,14 @@ export function RegisterPage() {
                       type="button"
                       onClick={handleLocalDevVerify}
                       disabled={verifyingDev}
-                      className="min-h-[44px] rounded-full bg-[#1D4ED8] px-5 text-sm font-semibold text-white hover:bg-[#2563EB] disabled:opacity-60"
+                      className="min-h-[44px] rounded-full bg-[#4A3BC7] px-5 text-sm font-semibold text-white hover:bg-[#5B4BDB] disabled:opacity-60"
                     >
                       {verifyingDev ? 'Memverifikasi...' : 'Verifikasi Email Sekarang & Masuk'}
                     </button>
                     <button
                       type="button"
                       onClick={() => navigate('/chat')}
-                      className="min-h-[44px] rounded-full border border-[var(--jilie-border-strong)] px-4 text-sm text-[var(--jilie-text)] hover:border-[#2563EB]"
+                      className="min-h-[44px] rounded-full border border-[var(--jilie-border-strong)] px-4 text-sm text-[var(--jilie-text)] hover:border-[#5B4BDB]"
                     >
                       Lanjut nanti
                     </button>
@@ -332,7 +332,7 @@ export function RegisterPage() {
                   required
                   checked={form.accept_safety_policy}
                   onChange={(e) => setForm((p) => ({ ...p, accept_safety_policy: e.target.checked }))}
-                  className="mt-1 h-5 w-5 shrink-0 accent-[#1D4ED8]"
+                  className="mt-1 h-5 w-5 shrink-0 accent-[#4A3BC7]"
                 />
                 <span>
                   Saya menyatakan berusia minimal 18 tahun dan menyetujui kebijakan keamanan serta pedoman komunitas Jilie.
@@ -342,7 +342,7 @@ export function RegisterPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex min-h-[50px] w-full items-center justify-between rounded-full bg-[#1D4ED8] py-1.5 pl-6 pr-2 text-sm font-bold text-white transition-colors hover:bg-[#2563EB] disabled:opacity-60"
+                className="flex min-h-[50px] w-full items-center justify-between rounded-full bg-[#4A3BC7] py-1.5 pl-6 pr-2 text-sm font-bold text-white transition-colors hover:bg-[#5B4BDB] disabled:opacity-60"
               >
                 <span>{submitting ? 'Membuat akun...' : 'Daftar Akun Jilie'}</span>
                 <ArrowCircleIcon className="h-8 w-8" bgClass="bg-white text-[#091229]" />
