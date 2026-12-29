@@ -115,7 +115,7 @@ html.light {
   }
 
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2px solid #2563EB;
+    outline: 2px solid #5B4BDB;
     outline-offset: 2px;
   }
 }
@@ -229,7 +229,7 @@ html.light {
     from 0deg,
     transparent 0deg,
     rgba(37, 99, 235, 0.25) 110deg,
-    #2563EB 230deg,
+    #5B4BDB 230deg,
     #60A5FA 305deg,
     #FACC15 360deg
   );
@@ -244,7 +244,7 @@ html.light {
     transparent 0deg,
     rgba(250, 204, 21, 0.25) 120deg,
     #FACC15 260deg,
-    #2563EB 360deg
+    #5B4BDB 360deg
   );
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5.5px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5.5px));
