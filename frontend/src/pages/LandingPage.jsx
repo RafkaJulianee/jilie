@@ -63,7 +63,7 @@ function HeroLineIllustration() {
       />
       <path
         d="M84 226l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5 2.5-6z"
-        fill="#60A5FA"
+        fill="#A99FF5"
       />
 
       <g transform="rotate(-6 146 156)">
@@ -90,7 +90,7 @@ function HeroLineIllustration() {
         <circle cx="140" cy="142" r="16" fill="#FFFFFF" stroke="var(--jilie-ink)" strokeWidth="2" />
         <path
           d="M112 192c4-18 16-26 28-26s24 8 28 26"
-          fill="#2563EB"
+          fill="#5B4BDB"
           stroke="var(--jilie-ink)"
           strokeWidth="2"
         />
