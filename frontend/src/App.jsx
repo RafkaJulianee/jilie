@@ -13,7 +13,7 @@ function PageFallback() {
     >
       <span
         aria-hidden="true"
-        className="h-9 w-9 animate-spin rounded-full border-[3px] border-[var(--jilie-border)] border-t-[#2563EB]"
+        className="h-9 w-9 animate-spin rounded-full border-[3px] border-[var(--jilie-border)] border-t-[#5B4BDB]"
       />
       <p className="text-sm font-medium text-[var(--jilie-text-muted)]">Memuat halaman...</p>
     </div>
