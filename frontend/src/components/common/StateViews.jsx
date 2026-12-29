@@ -3,9 +3,9 @@ export function LoadingState({ message = 'Memuat data...' }) {
     <div
       role="status"
       aria-live="polite"
-      className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-6 py-12 text-center"
+      className="flex flex-col items-center justify-center gap-3 rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-6 py-12 text-center shadow-[var(--jilie-shadow-soft)]"
     >
-      <span className="h-7 w-7 animate-spin rounded-full border-2 border-[#2563EB] border-t-transparent" aria-hidden="true" />
+      <span className="h-7 w-7 animate-spin rounded-full border-2 border-[#5B4BDB] border-t-transparent" aria-hidden="true" />
       <p className="text-sm text-[var(--jilie-text-muted)]">{message}</p>
     </div>
   );
@@ -49,14 +49,14 @@ export function SuccessBanner({ message }) {
 
 export function EmptyState({ title, description, actionLabel, onAction }) {
   return (
-    <div className="rounded-2xl border border-dashed border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-6 py-10 text-center">
+    <div className="rounded-[24px] border border-dashed border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-6 py-10 text-center">
       <p className="text-base font-semibold text-[var(--jilie-text)]">{title}</p>
       {description && <p className="mx-auto mt-1.5 max-w-md text-sm text-[var(--jilie-text-muted)]">{description}</p>}
       {actionLabel && onAction && (
         <button
           type="button"
           onClick={onAction}
-          className="mt-4 inline-flex min-h-[44px] items-center rounded-full bg-[#1D4ED8] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#2563EB]"
+          className="mt-4 inline-flex min-h-[44px] items-center rounded-full bg-[#5B4BDB] px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#4A3BC7] active:scale-[0.97]"
         >
           {actionLabel}
         </button>
@@ -94,7 +94,7 @@ export function UserAvatar({ src, name, size = 'md' }) {
   return (
     <span
       aria-hidden="true"
-      className={`${sizes[size]} inline-flex shrink-0 items-center justify-center rounded-full border border-[#2563EB]/50 bg-[var(--jilie-accent-soft-bg)] font-bold text-[var(--jilie-accent-soft-text)]`}
+      className={`${sizes[size]} inline-flex shrink-0 items-center justify-center rounded-full border border-[#5B4BDB]/35 bg-[var(--jilie-accent-soft-bg)] font-bold text-[var(--jilie-accent-soft-text)]`}
     >
       {initials}
     </span>
