@@ -270,7 +270,7 @@ export function AdminDashboardPage() {
               Dashboard{' '}
               <span className="relative inline-block font-serif-accent font-normal text-[var(--jilie-accent-text)]">
                 Admin & Moderasi
-                <SquiggleUnderline color="#FACC15" className="absolute -bottom-1.5 left-0 h-2.5 w-full" />
+                <SquiggleUnderline color="#FFE07D" className="absolute -bottom-1.5 left-0 h-2.5 w-full" />
               </span>
             </h1>
             <p className="mt-2 text-sm text-[var(--jilie-text-secondary)]">
@@ -311,8 +311,8 @@ export function AdminDashboardPage() {
                 }}
                 className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-xs font-bold transition-all sm:px-5 sm:text-sm ${
                   active
-                    ? 'border-[#FACC15] bg-[#FACC15] text-[#091229]'
-                    : 'border-[var(--jilie-border)] bg-[var(--jilie-surface)] text-[var(--jilie-text-secondary)] hover:border-[#2563EB] hover:text-[var(--jilie-text)]'
+                    ? 'border-[#FFE07D] bg-[#FFE07D] text-[#16171F]'
+                    : 'border-[var(--jilie-border)] bg-[var(--jilie-surface)] text-[var(--jilie-text-secondary)] hover:border-[#5B4BDB] hover:text-[var(--jilie-text)]'
                 }`}
               >
                 {tab.label}
@@ -343,15 +343,15 @@ export function AdminDashboardPage() {
                       label: 'Total Pengguna',
                       value: summary.total_users ?? 0,
                       sub: `${summary.active_users ?? 0} terverifikasi aktif`,
-                      cardClass: 'bg-[#DBEAFE] text-[#091229] border-transparent',
-                      subClass: 'text-[#1D4ED8]',
+                      cardClass: 'bg-[#EAE6FD] text-[#16171F] border-transparent',
+                      subClass: 'text-[#5B4BDB]',
                     },
                     {
                       label: 'Pengguna Online',
                       value: summary.online_users ?? 0,
                       sub: `${summary.in_call_users ?? 0} sedang panggilan`,
-                      cardClass: 'bg-[#1D4ED8] text-white border-transparent',
-                      subClass: 'text-[#DBEAFE]',
+                      cardClass: 'bg-[#5B4BDB] text-white border-transparent',
+                      subClass: 'text-[#EAE6FD]',
                     },
                     {
                       label: 'Total Sesi Video',
@@ -364,11 +364,11 @@ export function AdminDashboardPage() {
                       label: 'Laporan & Diblokir',
                       value: summary.total_reports ?? 0,
                       sub: `${summary.pending_reports ?? 0} menunggu | ${summary.restricted_users ?? 0} dibatasi`,
-                      cardClass: 'bg-[#FACC15] text-[#091229] border-transparent',
+                      cardClass: 'bg-[#FFE07D] text-[#16171F] border-transparent',
                       subClass: 'text-[#1E293B]',
                     },
                   ].map((card) => (
-                    <div key={card.label} className={`rounded-[24px] border p-5 shadow-sm ${card.cardClass}`}>
+                    <div key={card.label} className={`rounded-[28px] border p-5 shadow-sm ${card.cardClass}`}>
                       <p className="text-xs font-bold uppercase tracking-wide opacity-80">{card.label}</p>
                       <p className="mt-2 font-mono text-3xl font-extrabold">{card.value}</p>
                       <p className={`mt-1 text-xs font-semibold ${card.subClass}`}>{card.sub}</p>
@@ -377,7 +377,7 @@ export function AdminDashboardPage() {
                 </div>
 
                 <div className="grid gap-6 lg:grid-cols-2">
-                  <section className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-5 shadow-sm">
+                  <section className="rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-5 shadow-sm">
                     <h2 className="text-base font-bold text-[var(--jilie-text)]">Distribusi Pengguna Berdasarkan Negara</h2>
                     <div className="mt-4 space-y-2.5">
                       {(stats?.users_by_country || []).length === 0 ? (
@@ -399,7 +399,7 @@ export function AdminDashboardPage() {
                     </div>
                   </section>
 
-                  <section className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-5 shadow-sm">
+                  <section className="rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-5 shadow-sm">
                     <h2 className="text-base font-bold text-[var(--jilie-text)]">Sesi Video Berdasarkan Cakupan Wilayah</h2>
                     <div className="mt-4 space-y-2.5">
                       {['city', 'province', 'country', 'global'].map((scopeKey) => (
@@ -468,7 +468,7 @@ export function AdminDashboardPage() {
                       <button
                         type="button"
                         onClick={() => handleOpenReport(rep)}
-                        className="mt-3 min-h-[44px] w-full rounded-full bg-[#1D4ED8] px-4 text-xs font-bold text-white hover:bg-[#2563EB]"
+                        className="mt-3 min-h-[44px] w-full rounded-full bg-[#5B4BDB] px-4 text-xs font-bold text-white hover:bg-[#5B4BDB]"
                       >
                         Tinjau & Tindak
                       </button>
@@ -476,7 +476,7 @@ export function AdminDashboardPage() {
                   ))}
                 </div>
 
-                <div className="hidden overflow-x-auto rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] shadow-sm md:block">
+                <div className="hidden overflow-x-auto rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] shadow-sm md:block">
                   <table className="w-full min-w-[700px] text-left text-sm">
                     <thead className="border-b border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-xs uppercase text-[var(--jilie-text-muted)]">
                       <tr>
@@ -505,7 +505,7 @@ export function AdminDashboardPage() {
                             <button
                               type="button"
                               onClick={() => handleOpenReport(rep)}
-                              className="min-h-[44px] rounded-full bg-[#1D4ED8] px-4 text-xs font-semibold text-white hover:bg-[#2563EB]"
+                              className="min-h-[44px] rounded-full bg-[#5B4BDB] px-4 text-xs font-semibold text-white hover:bg-[#5B4BDB]"
                             >
                               Tinjau & Tindak
                             </button>
@@ -548,7 +548,7 @@ export function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={loadUsers}
-                className="min-h-[44px] rounded-full bg-[#1D4ED8] px-5 text-sm font-semibold text-white hover:bg-[#2563EB]"
+                className="min-h-[44px] rounded-full bg-[#5B4BDB] px-5 text-sm font-semibold text-white hover:bg-[#5B4BDB]"
               >
                 Cari
               </button>
@@ -597,7 +597,7 @@ export function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenUserStatus(u)}
-                          className="mt-3 min-h-[44px] w-full rounded-full border border-[var(--jilie-border-strong)] px-4 text-xs font-semibold text-[var(--jilie-text)] hover:border-[#2563EB]"
+                          className="mt-3 min-h-[44px] w-full rounded-full border border-[var(--jilie-border-strong)] px-4 text-xs font-semibold text-[var(--jilie-text)] hover:border-[#5B4BDB]"
                         >
                           Ubah Status Akun
                         </button>
@@ -606,7 +606,7 @@ export function AdminDashboardPage() {
                   ))}
                 </div>
 
-                <div className="hidden overflow-x-auto rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] shadow-sm md:block">
+                <div className="hidden overflow-x-auto rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] shadow-sm md:block">
                   <table className="w-full min-w-[760px] text-left text-sm">
                     <thead className="border-b border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-xs uppercase text-[var(--jilie-text-muted)]">
                       <tr>
@@ -652,7 +652,7 @@ export function AdminDashboardPage() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenUserStatus(u)}
-                                className="min-h-[44px] rounded-full border border-[var(--jilie-border-strong)] px-3.5 text-xs font-semibold text-[var(--jilie-text)] hover:border-[#2563EB]"
+                                className="min-h-[44px] rounded-full border border-[var(--jilie-border-strong)] px-3.5 text-xs font-semibold text-[var(--jilie-text)] hover:border-[#5B4BDB]"
                               >
                                 Ubah Status
                               </button>
@@ -676,7 +676,7 @@ export function AdminDashboardPage() {
               <LoadingState message="Memuat master wilayah..." />
             ) : (
               <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-                <section className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-5 shadow-sm">
+                <section className="rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-5 shadow-sm">
                   <h2 className="text-base font-bold text-[var(--jilie-text)]">Negara ({countries.length})</h2>
                   <form onSubmit={handleAddCountry} className="mt-3 flex gap-2">
                     <input
@@ -698,7 +698,7 @@ export function AdminDashboardPage() {
                       aria-label="Nama negara"
                       className="min-h-[44px] flex-1 rounded-xl border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-3 text-sm text-[var(--jilie-text)] placeholder-[var(--jilie-text-muted)]"
                     />
-                    <button type="submit" className="min-h-[44px] rounded-full bg-[#1D4ED8] px-4 text-xs font-semibold text-white">
+                    <button type="submit" className="min-h-[44px] rounded-full bg-[#5B4BDB] px-4 text-xs font-semibold text-white">
                       Tambah
                     </button>
                   </form>
@@ -708,7 +708,7 @@ export function AdminDashboardPage() {
                         key={c.id}
                         className={`flex items-center justify-between rounded-xl border px-3 py-2 text-sm ${
                           String(c.id) === selectedCountryId
-                            ? 'border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] font-semibold text-[var(--jilie-accent-soft-text)]'
+                            ? 'border-[#5B4BDB] bg-[var(--jilie-accent-soft-bg)] font-semibold text-[var(--jilie-accent-soft-text)]'
                             : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text)]'
                         }`}
                       >
@@ -732,7 +732,7 @@ export function AdminDashboardPage() {
                   </div>
                 </section>
 
-                <section className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-5 shadow-sm">
+                <section className="rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-5 shadow-sm">
                   <h2 className="text-base font-bold text-[var(--jilie-text)]">Provinsi ({provinces.length})</h2>
                   <form onSubmit={handleAddProvince} className="mt-3 flex gap-2">
                     <input
@@ -747,7 +747,7 @@ export function AdminDashboardPage() {
                     <button
                       type="submit"
                       disabled={!selectedCountryId}
-                      className="min-h-[44px] rounded-full bg-[#1D4ED8] px-4 text-xs font-semibold text-white disabled:opacity-50"
+                      className="min-h-[44px] rounded-full bg-[#5B4BDB] px-4 text-xs font-semibold text-white disabled:opacity-50"
                     >
                       Tambah
                     </button>
@@ -758,7 +758,7 @@ export function AdminDashboardPage() {
                         key={p.id}
                         className={`flex items-center justify-between rounded-xl border px-3 py-2 text-sm ${
                           String(p.id) === selectedProvinceId
-                            ? 'border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] font-semibold text-[var(--jilie-accent-soft-text)]'
+                            ? 'border-[#5B4BDB] bg-[var(--jilie-accent-soft-bg)] font-semibold text-[var(--jilie-accent-soft-text)]'
                             : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text)]'
                         }`}
                       >
@@ -781,7 +781,7 @@ export function AdminDashboardPage() {
                   </div>
                 </section>
 
-                <section className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-5 shadow-sm">
+                <section className="rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-5 shadow-sm">
                   <h2 className="text-base font-bold text-[var(--jilie-text)]">Kabupaten / Kota ({cities.length})</h2>
                   <form onSubmit={handleAddCity} className="mt-3 flex gap-2">
                     <select
@@ -806,7 +806,7 @@ export function AdminDashboardPage() {
                     <button
                       type="submit"
                       disabled={!selectedProvinceId}
-                      className="min-h-[44px] rounded-full bg-[#1D4ED8] px-4 text-xs font-semibold text-white disabled:opacity-50"
+                      className="min-h-[44px] rounded-full bg-[#5B4BDB] px-4 text-xs font-semibold text-white disabled:opacity-50"
                     >
                       Tambah
                     </button>
@@ -895,7 +895,7 @@ export function AdminDashboardPage() {
             >
               Batal
             </button>
-            <button type="submit" className="min-h-[44px] rounded-full bg-[#1D4ED8] px-5 text-sm font-semibold text-white hover:bg-[#2563EB]">
+            <button type="submit" className="min-h-[44px] rounded-full bg-[#5B4BDB] px-5 text-sm font-semibold text-white hover:bg-[#5B4BDB]">
               Simpan Status
             </button>
           </div>
@@ -1002,7 +1002,7 @@ export function AdminDashboardPage() {
                 >
                   Batal
                 </button>
-                <button type="submit" className="min-h-[44px] rounded-full bg-[#1D4ED8] px-5 text-sm font-semibold text-white hover:bg-[#2563EB]">
+                <button type="submit" className="min-h-[44px] rounded-full bg-[#5B4BDB] px-5 text-sm font-semibold text-white hover:bg-[#5B4BDB]">
                   Simpan Keputusan
                 </button>
               </div>
