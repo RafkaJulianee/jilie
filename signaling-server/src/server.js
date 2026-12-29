@@ -10,7 +10,15 @@ import { SessionManager } from './services/sessionManager.js';
 import { ChatRateAndModerationGuard } from './services/moderationFilter.js';
 
 const app = express();
-app.use(express.json());
+app.disable('x-powered-by');
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+  next();
+});
+app.use(express.json({ limit: '32kb' }));
 app.use(cors({ origin: config.corsOrigins, credentials: true }));
 
 const httpServer = http.createServer(app);
@@ -19,6 +27,14 @@ const io = new Server(httpServer, {
     origin: config.corsOrigins,
     methods: ['GET', 'POST'],
     credentials: true,
+  },
+  maxHttpBufferSize: 1e6,
+  allowRequest: (req, callback) => {
+    const origin = req.headers.origin;
+    if (!origin || config.corsOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback('Origin not allowed', false);
   },
   pingTimeout: 20000,
   pingInterval: 10000,
@@ -41,11 +57,12 @@ const nextActionTimestamps = new Map();
 function verifyInternalSecret(req, res, next) {
   const expected = config.internalApiSecret;
   const provided = String(req.headers['x-internal-secret'] || '');
-  if (!expected || expected.length !== provided.length) {
+  if (!expected || !provided) {
     return res.status(401).json({ message: 'Unauthorized internal request.' });
   }
-  const ok = crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(provided));
-  if (!ok) {
+  const expectedHash = crypto.createHash('sha256').update(expected).digest();
+  const providedHash = crypto.createHash('sha256').update(provided).digest();
+  if (!crypto.timingSafeEqual(expectedHash, providedHash)) {
     return res.status(401).json({ message: 'Unauthorized internal request.' });
   }
   return next();
@@ -540,6 +557,7 @@ io.on('connection', (socket) => {
     if (userSockets.get(userId) !== socket.id) return;
 
     userSockets.delete(userId);
+    nextActionTimestamps.delete(userId);
     matchingEngine.dequeue(userId);
     chatGuard.clearUser(userId);
     broadcastPresenceStats();
