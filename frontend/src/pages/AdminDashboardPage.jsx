@@ -285,7 +285,7 @@ export function AdminDashboardPage() {
               if (activeTab === 'reports') loadReports();
               if (activeTab === 'regions') loadRegions();
             }}
-            className="min-h-[44px] w-full rounded-full border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface)] px-5 text-sm font-semibold text-[var(--jilie-text)] hover:border-[#2563EB] sm:w-auto"
+            className="min-h-[44px] w-full rounded-full border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface)] px-5 text-sm font-semibold text-[var(--jilie-text)] transition-all hover:border-[#5B4BDB] active:scale-[0.97] sm:w-auto"
           >
             Muat ulang data
           </button>
