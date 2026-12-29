@@ -64,7 +64,7 @@ export function HandDrawnArrow({ className = 'w-14 h-12 text-[#60A5FA]' }) {
   );
 }
 
-export function ConcentricRings({ color = '#2563EB', className = 'w-28 h-28' }) {
+export function ConcentricRings({ color = '#5B4BDB', className = 'w-28 h-28' }) {
   return (
     <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className={className}>
       <circle cx="60" cy="60" r="52" stroke={color} strokeWidth="6" />
@@ -129,7 +129,7 @@ export function CircularStamp({ className = 'w-24 h-24' }) {
           JILIE • REGIONAL LIVE • 18+ SAFE •
         </textPath>
       </text>
-      <circle cx="51" cy="51" r="4" fill="#1D4ED8" />
+      <circle cx="51" cy="51" r="4" fill="#4A3BC7" />
       <circle cx="59" cy="51" r="4" fill="#60A5FA" />
       <circle cx="51" cy="59" r="4" fill="#93C5FD" />
       <circle cx="59" cy="59" r="4" fill="#FACC15" />
