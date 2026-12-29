@@ -34,17 +34,17 @@ export function LoginPage() {
   return (
     <AppShell>
       <div className="mx-auto max-w-md px-4 py-10 sm:py-16">
-        <div className="rounded-2xl border-[1.5px] border-[var(--jilie-ink)] bg-[var(--jilie-surface)] p-6 text-center sm:p-8">
+        <div className="rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 text-center shadow-[var(--jilie-shadow-soft)] sm:p-8">
           <img
             src={jilieIcon}
             alt="Jilie"
-            width={64}
-            height={64}
-            className="mx-auto h-16 w-16 rounded-2xl border-[1.5px] border-[var(--jilie-ink)] object-cover"
+            width={68}
+            height={68}
+            className="mx-auto h-17 w-17 rounded-[20px] border border-[var(--jilie-border)] object-cover shadow-sm"
           />
 
           <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-[var(--jilie-text)] sm:text-3xl">
-            Masuk ke <span className="text-[#2563EB]">Jilie</span>
+            Masuk ke <span className="text-[var(--jilie-accent-text)]">Jilie</span>
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[var(--jilie-text-secondary)]">
             Gunakan akun Google Anda untuk masuk. Setelah itu Anda bisa melengkapi lokasi wilayah dan verifikasi usia 18+.
@@ -58,16 +58,16 @@ export function LoginPage() {
             type="button"
             disabled={googleLoading}
             onClick={handleGoogleLogin}
-            className="mt-6 flex min-h-[50px] w-full items-center justify-center gap-3 rounded-xl border-[1.5px] border-[var(--jilie-ink)] bg-[#2563EB] px-5 text-sm font-bold text-white transition-colors hover:bg-[#1D4ED8] disabled:opacity-60"
+            className="mt-6 flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full bg-[#5B4BDB] px-5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#4A3BC7] active:scale-[0.98] disabled:opacity-60"
           >
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white shadow-xs">
               <GoogleMark className="h-4 w-4" />
             </span>
             <span>{googleLoading ? 'Mengarahkan ke Google...' : 'Lanjutkan dengan Google'}</span>
           </button>
 
-          <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] p-3.5 text-left text-xs leading-relaxed text-[var(--jilie-text-secondary)]">
-            <ShieldIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
+          <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] p-3.5 text-left text-xs leading-relaxed text-[var(--jilie-text-secondary)]">
+            <ShieldIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--jilie-accent-text)]" />
             <span>
               Jilie hanya menggunakan login Google untuk menjaga keamanan komunitas. Tidak ada kata sandi manual yang disimpan.
             </span>
