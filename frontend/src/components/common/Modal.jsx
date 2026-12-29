@@ -54,7 +54,7 @@ export function Modal({ open, onClose, title, description, children, maxWidth = 
               type="button"
               onClick={onClose}
               aria-label="Tutup dialog"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--jilie-border)] text-[var(--jilie-text-muted)] transition-colors hover:border-[#2563EB] hover:text-[var(--jilie-text)]"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--jilie-border)] text-[var(--jilie-text-muted)] transition-colors hover:border-[#5B4BDB] hover:text-[var(--jilie-text)]"
             >
               <CloseIcon className="h-5 w-5" />
             </button>
