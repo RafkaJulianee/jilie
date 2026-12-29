@@ -31,8 +31,10 @@ export function GoogleCallbackPage() {
   }, [searchParams, setToken, refreshUser, navigate]);
 
   return (
-    <div className="mx-auto max-w-md px-4 py-20">
-      <LoadingState message="Menyelesaikan login Google Anda..." />
+    <div className="flex min-h-dvh items-center justify-center bg-[var(--jilie-bg)] px-4">
+      <div className="w-full max-w-md">
+        <LoadingState message="Menyelesaikan login Google Anda..." />
+      </div>
     </div>
   );
 }
