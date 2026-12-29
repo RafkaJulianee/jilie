@@ -709,7 +709,7 @@ export function VideoChatPage() {
                     }}
                     className={`min-h-[38px] rounded-full border px-1.5 text-[11px] font-bold transition-colors ${
                       active
-                        ? 'border-[#FACC15] bg-[#FACC15] text-[#091229]'
+                        ? 'border-[#FFE07D] bg-[#FFE07D] text-[#16171F]'
                         : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)]'
                     }`}
                   >
@@ -751,7 +751,7 @@ export function VideoChatPage() {
                   {(isSkippingTransition || isSearching || isConnecting) && (
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#3B82F6]/14 to-transparent animate-jilie-sweep"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#8576EE]/14 to-transparent animate-jilie-sweep"
                     />
                   )}
 
@@ -770,7 +770,7 @@ export function VideoChatPage() {
                         />
                         <span
                           aria-hidden="true"
-                          className="absolute inset-3 rounded-full border-2 border-dashed border-[#60A5FA]/50 animate-jilie-orbit-reverse"
+                          className="absolute inset-3 rounded-full border-2 border-dashed border-[#A78BFA]/50 animate-jilie-orbit-reverse"
                         />
                         <NextIcon
                           className={`h-7 w-7 sm:h-8 sm:w-8 ${
@@ -782,8 +782,8 @@ export function VideoChatPage() {
                       <span
                         className={`mt-4 inline-flex items-center rounded-full px-3 py-0.5 text-[11px] font-bold sm:px-3.5 sm:py-1 sm:text-xs ${
                           transitionMode === 'skipped_by_partner'
-                            ? 'bg-[#FACC15] text-[#091229]'
-                            : 'bg-[#DBEAFE] text-[#091229]'
+                            ? 'bg-[#FFE07D] text-[#16171F]'
+                            : 'bg-[#EAE6FD] text-[#16171F]'
                         }`}
                       >
                         {transitionMode === 'skipped_by_partner'
@@ -824,7 +824,7 @@ export function VideoChatPage() {
                         />
                         <span
                           aria-hidden="true"
-                          className="absolute inset-3 rounded-full border-2 border-dashed border-[#60A5FA]/50 animate-jilie-orbit-reverse"
+                          className="absolute inset-3 rounded-full border-2 border-dashed border-[#A78BFA]/50 animate-jilie-orbit-reverse"
                         />
                         <GlobePinIcon className="h-7 w-7 text-[var(--jilie-accent-text)] sm:h-8 sm:w-8" />
                       </div>
@@ -846,7 +846,7 @@ export function VideoChatPage() {
                       </p>
 
                       {searchTimedOut && (
-                        <div className="mt-3.5 rounded-2xl border border-[#FACC15]/70 bg-[var(--jilie-surface-alt)] p-3 text-xs text-[var(--jilie-text)]">
+                        <div className="mt-3.5 rounded-2xl border border-[#FFE07D]/70 bg-[var(--jilie-surface-alt)] p-3 text-xs text-[var(--jilie-text)]">
                           <p>Belum ada partner online pada cakupan {activeScopeOption.label}.</p>
                           {scope !== 'global' && (
                             <button
@@ -856,7 +856,7 @@ export function VideoChatPage() {
                                 setScope(nextScope);
                                 realtimeEngine?.updateQueueScope?.(nextScope);
                               }}
-                              className="mt-2 min-h-[40px] rounded-full bg-[#FACC15] px-4 text-xs font-bold text-[#091229] hover:bg-[#FDE047]"
+                              className="mt-2 min-h-[40px] rounded-full bg-[#FFE07D] px-4 text-xs font-bold text-[#16171F] hover:bg-[#FFD257]"
                             >
                               Perluas cakupan sekarang
                             </button>
@@ -877,7 +877,7 @@ export function VideoChatPage() {
                         />
                         <UserAvatar src={partner?.avatar_url} name={partner?.display_name} size="md" />
                       </div>
-                      <span className="mt-4 inline-flex rounded-full bg-[#DBEAFE] px-3 py-0.5 text-[11px] font-bold text-[#091229] sm:text-xs">
+                      <span className="mt-4 inline-flex rounded-full bg-[#EAE6FD] px-3 py-0.5 text-[11px] font-bold text-[#16171F] sm:text-xs">
                         Partner ditemukan
                       </span>
                       <h1 className="mt-2.5 text-lg font-extrabold text-[var(--jilie-text)] sm:text-2xl">
@@ -897,7 +897,7 @@ export function VideoChatPage() {
                         Siap{' '}
                         <span className="relative inline-block font-serif-accent font-normal text-[var(--jilie-accent-text)]">
                           ngobrol
-                          <SquiggleUnderline color="#FACC15" className="absolute -bottom-1 left-0 h-2 w-full sm:-bottom-1.5 sm:h-2.5" />
+                          <SquiggleUnderline color="#FFE07D" className="absolute -bottom-1 left-0 h-2 w-full sm:-bottom-1.5 sm:h-2.5" />
                         </span>{' '}
                         di Jilie?
                       </h1>
@@ -933,7 +933,7 @@ export function VideoChatPage() {
                   <UserAvatar src={partner.avatar_url} name={partner.display_name} size="sm" />
                   <div className="min-w-0">
                     <p className="truncate text-xs font-bold text-[#F8FAFC] sm:text-sm">{partner.display_name}</p>
-                    <p className="truncate text-[11px] text-[#93C5FD] sm:text-xs">
+                    <p className="truncate text-[11px] text-[#C4B5FD] sm:text-xs">
                       {partnerLocationText || 'Lokasi disembunyikan'}
                     </p>
                   </div>
@@ -988,7 +988,7 @@ export function VideoChatPage() {
                       onClick={() => setDeviceMenuTab('video')}
                       className={`inline-flex min-h-[36px] items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold transition-colors ${
                         deviceMenuTab === 'video'
-                          ? 'bg-[#2563EB] text-white'
+                          ? 'bg-[#5B4BDB] text-white'
                           : 'bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:bg-[var(--jilie-surface-hover)]'
                       }`}
                     >
@@ -1000,7 +1000,7 @@ export function VideoChatPage() {
                       onClick={() => setDeviceMenuTab('audio')}
                       className={`inline-flex min-h-[36px] items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold transition-colors ${
                         deviceMenuTab === 'audio'
-                          ? 'bg-[#2563EB] text-white'
+                          ? 'bg-[#5B4BDB] text-white'
                           : 'bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:bg-[var(--jilie-surface-hover)]'
                       }`}
                     >
@@ -1012,7 +1012,7 @@ export function VideoChatPage() {
                       onClick={() => setDeviceMenuTab('layout')}
                       className={`inline-flex min-h-[36px] items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold transition-colors ${
                         deviceMenuTab === 'layout'
-                          ? 'bg-[#2563EB] text-white'
+                          ? 'bg-[#5B4BDB] text-white'
                           : 'bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:bg-[var(--jilie-surface-hover)]'
                       }`}
                     >
@@ -1039,8 +1039,8 @@ export function VideoChatPage() {
                               onClick={() => handleSelectLayoutMode(opt.key)}
                               className={`min-h-[38px] rounded-lg border px-2 text-xs font-bold transition-colors ${
                                 layoutMode === opt.key
-                                  ? 'border-[#FACC15] bg-[#FACC15] text-[#091229]'
-                                  : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#2563EB]'
+                                  ? 'border-[#FFE07D] bg-[#FFE07D] text-[#16171F]'
+                                  : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#5B4BDB]'
                               }`}
                             >
                               {opt.label}
@@ -1068,7 +1068,7 @@ export function VideoChatPage() {
                                 className={`min-h-[38px] rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
                                   pipCorner === corner.key
                                     ? 'border-[#5B4BDB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
-                                    : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#2563EB]'
+                                    : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#5B4BDB]'
                                 }`}
                               >
                                 {corner.label}
@@ -1083,7 +1083,7 @@ export function VideoChatPage() {
                               className={`min-h-[38px] rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
                                 !selfFirst
                                   ? 'border-[#5B4BDB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
-                                  : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#2563EB]'
+                                  : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#5B4BDB]'
                               }`}
                             >
                               {layoutMode === 'stacked' ? 'Bawah' : 'Kanan / Bawah'}
@@ -1094,7 +1094,7 @@ export function VideoChatPage() {
                               className={`min-h-[38px] rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
                                 selfFirst
                                   ? 'border-[#5B4BDB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
-                                  : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#2563EB]'
+                                  : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#5B4BDB]'
                               }`}
                             >
                               {layoutMode === 'stacked' ? 'Atas' : 'Kiri / Atas'}
@@ -1114,7 +1114,7 @@ export function VideoChatPage() {
                             <button
                               type="button"
                               onClick={() => acquireLocalMedia({ forceNew: true })}
-                              className="min-h-[40px] w-full rounded-lg bg-[#2563EB] px-3 text-xs font-semibold text-white hover:bg-[#1D4ED8]"
+                              className="min-h-[40px] w-full rounded-lg bg-[#5B4BDB] px-3 text-xs font-semibold text-white hover:bg-[#5B4BDB]"
                             >
                               Aktifkan Preview & Muat Perangkat
                             </button>
@@ -1136,13 +1136,13 @@ export function VideoChatPage() {
                                   onClick={() => handleSelectVideoDevice(device.deviceId)}
                                   className={`flex min-h-[40px] w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left text-xs transition-colors disabled:opacity-60 ${
                                     isSelected
-                                      ? 'border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] font-semibold text-[var(--jilie-accent-soft-text)]'
+                                      ? 'border-[#5B4BDB] bg-[var(--jilie-accent-soft-bg)] font-semibold text-[var(--jilie-accent-soft-text)]'
                                       : 'border-transparent bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[var(--jilie-border-strong)] hover:bg-[var(--jilie-surface-hover)]'
                                   }`}
                                 >
                                   <span className="truncate">{label}</span>
                                   {isSelected && (
-                                    <span className="shrink-0 rounded bg-[#2563EB] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                                    <span className="shrink-0 rounded bg-[#5B4BDB] px-1.5 py-0.5 text-[10px] font-semibold text-white">
                                       Aktif
                                     </span>
                                   )}
@@ -1166,13 +1166,13 @@ export function VideoChatPage() {
                                 onClick={() => handleSelectAudioDevice(device.deviceId)}
                                 className={`flex min-h-[40px] w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left text-xs transition-colors disabled:opacity-60 ${
                                   isSelected
-                                    ? 'border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] font-semibold text-[var(--jilie-accent-soft-text)]'
+                                    ? 'border-[#5B4BDB] bg-[var(--jilie-accent-soft-bg)] font-semibold text-[var(--jilie-accent-soft-text)]'
                                     : 'border-transparent bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[var(--jilie-border-strong)] hover:bg-[var(--jilie-surface-hover)]'
                                 }`}
                               >
                                 <span className="truncate">{label}</span>
                                 {isSelected && (
-                                  <span className="shrink-0 rounded bg-[#2563EB] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                                  <span className="shrink-0 rounded bg-[#5B4BDB] px-1.5 py-0.5 text-[10px] font-semibold text-white">
                                     Aktif
                                   </span>
                                 )}
@@ -1189,8 +1189,8 @@ export function VideoChatPage() {
                           aria-pressed={mirrorCamera}
                           className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-semibold transition-colors ${
                             mirrorCamera
-                              ? 'border-[#FACC15] bg-[#FACC15]/20 text-[var(--jilie-gold-text)]'
-                              : 'border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#2563EB]'
+                              ? 'border-[#FFE07D] bg-[#FFE07D]/20 text-[var(--jilie-gold-text)]'
+                              : 'border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#5B4BDB]'
                           }`}
                         >
                           <FlipHorizontalIcon className="h-3.5 w-3.5" />
@@ -1240,7 +1240,7 @@ export function VideoChatPage() {
                     <button
                       type="button"
                       onClick={() => acquireLocalMedia({ forceNew: true })}
-                      className={`mt-0.5 rounded-full border border-[#2563EB] bg-[#1D4ED8] font-semibold text-white hover:bg-[#2563EB] ${
+                      className={`mt-0.5 rounded-full border border-[#5B4BDB] bg-[#5B4BDB] font-semibold text-white hover:bg-[#5B4BDB] ${
                         layoutMode === 'pip' ? 'min-h-[32px] px-2.5 text-[10px] sm:min-h-[38px] sm:px-4 sm:text-xs' : 'min-h-[38px] px-4 text-xs'
                       }`}
                     >
@@ -1257,10 +1257,10 @@ export function VideoChatPage() {
                   title="Atur Kamera, Mic, Flip & Posisi"
                   className={`absolute right-2.5 top-2.5 z-10 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-150 sm:right-3 sm:top-3 ${
                     deviceMenuTab
-                      ? 'border-[#2563EB] bg-[#2563EB] text-white opacity-100'
+                      ? 'border-[#5B4BDB] bg-[#5B4BDB] text-white opacity-100'
                       : localStream
-                      ? 'border-white/15 bg-[#070B14]/65 text-[#E2E8F0] opacity-80 hover:border-[#3B82F6] hover:bg-[#152442] hover:opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100'
-                      : 'border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)]/90 text-[var(--jilie-text)] opacity-85 hover:border-[#2563EB] hover:opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100'
+                      ? 'border-white/15 bg-[#070B14]/65 text-[#E2E8F0] opacity-80 hover:border-[#8576EE] hover:bg-[#152442] hover:opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100'
+                      : 'border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)]/90 text-[var(--jilie-text)] opacity-85 hover:border-[#5B4BDB] hover:opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100'
                   }`}
                 >
                   <SlidersIcon className="h-4 w-4" />
@@ -1281,14 +1281,14 @@ export function VideoChatPage() {
 
           <div
             style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
-            className="relative flex shrink-0 items-center justify-center gap-2 rounded-[22px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-3 pt-2 shadow-sm sm:mx-auto sm:w-fit sm:rounded-full sm:px-3.5 sm:py-2"
+            className="relative flex shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--jilie-dock-bg)] px-3 py-2 text-white shadow-2xl sm:mx-auto sm:w-fit sm:rounded-full sm:px-3.5 sm:py-2"
           >
             <div className="flex flex-1 items-center justify-center gap-2 sm:flex-none">
               {!isActiveFlow ? (
                 <button
                   type="button"
                   onClick={handleStart}
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#1D4ED8] px-6 text-sm font-bold text-white transition-colors hover:bg-[#2563EB] sm:flex-none"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#5B4BDB] px-6 text-sm font-bold text-white transition-colors hover:bg-[#5B4BDB] sm:flex-none"
                 >
                   <PlayIcon className="h-4 w-4" />
                   <span>Start</span>
@@ -1299,7 +1299,7 @@ export function VideoChatPage() {
                     type="button"
                     onClick={handleNext}
                     disabled={transitionMode === 'skipping_self'}
-                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#FACC15] px-5 text-sm font-bold text-[#091229] transition-colors hover:bg-[#FDE047] disabled:opacity-70 sm:flex-none"
+                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#FFE07D] px-5 text-sm font-bold text-[#16171F] transition-colors hover:bg-[#FFD257] disabled:opacity-70 sm:flex-none"
                   >
                     <NextIcon className="h-4 w-4" />
                     <span>{transitionMode === 'skipping_self' ? 'Switching...' : 'Next'}</span>
@@ -1326,12 +1326,12 @@ export function VideoChatPage() {
                 className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden ${
                   chatOpen
                     ? 'border-[#5B4BDB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
-                    : 'border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text)] hover:border-[#2563EB]'
+                    : 'border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text)] hover:border-[#5B4BDB]'
                 }`}
               >
                 <ChatIcon className="h-4 w-4" />
                 {unreadCount > 0 && !chatOpen && (
-                  <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FACC15] px-1 text-[11px] font-bold text-[#091229]">
+                  <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FFE07D] px-1 text-[11px] font-bold text-[#16171F]">
                     {unreadCount}
                   </span>
                 )}
@@ -1373,7 +1373,7 @@ export function VideoChatPage() {
         )}
 
         <aside className="flex w-full shrink-0 flex-col gap-3 lg:w-80 xl:w-96">
-          <section className="hidden rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-4 shadow-sm lg:block">
+          <section className="hidden rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-4 jilie-card-shadow lg:block">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <GlobePinIcon className="h-4 w-4 text-[var(--jilie-accent-text)]" />
@@ -1434,8 +1434,8 @@ export function VideoChatPage() {
                     }}
                     className={`min-h-[44px] rounded-full border px-3 py-2 text-center transition-all ${
                       active
-                        ? 'border-[#FACC15] bg-[#FACC15] font-bold text-[#091229]'
-                        : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] font-semibold text-[var(--jilie-text-secondary)] hover:border-[#2563EB] hover:text-[var(--jilie-text)]'
+                        ? 'border-[#FFE07D] bg-[#FFE07D] font-bold text-[#16171F]'
+                        : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] font-semibold text-[var(--jilie-text-secondary)] hover:border-[#5B4BDB] hover:text-[var(--jilie-text)]'
                     }`}
                   >
                     <span className="block text-xs">{option.label}</span>
@@ -1475,7 +1475,7 @@ export function VideoChatPage() {
                   role="switch"
                   aria-checked={chatEnabled}
                   onClick={handleToggleChatSetting}
-                  className="min-h-[44px] rounded-full border border-[var(--jilie-border-strong)] px-3 text-xs font-semibold text-[var(--jilie-text-secondary)] hover:border-[#2563EB] hover:text-[var(--jilie-text)]"
+                  className="min-h-[44px] rounded-full border border-[var(--jilie-border-strong)] px-3 text-xs font-semibold text-[var(--jilie-text-secondary)] hover:border-[#5B4BDB] hover:text-[var(--jilie-text)]"
                 >
                   {chatEnabled ? 'Matikan' : 'Aktifkan'}
                 </button>
@@ -1505,7 +1505,7 @@ export function VideoChatPage() {
                       <div
                         className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${
                           isMine
-                            ? 'bg-[#1D4ED8] text-white'
+                            ? 'bg-[#5B4BDB] text-white'
                             : 'border border-[var(--jilie-border)] bg-[var(--jilie-bubble-partner-bg)] text-[var(--jilie-text)]'
                         }`}
                       >
@@ -1550,7 +1550,7 @@ export function VideoChatPage() {
                 type="submit"
                 disabled={!isInCall || !chatEnabled || partnerChatDisabled || !draftMessage.trim()}
                 aria-label="Kirim pesan"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1D4ED8] text-white transition-colors hover:bg-[#2563EB] disabled:opacity-45"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#5B4BDB] text-white transition-colors hover:bg-[#5B4BDB] disabled:opacity-45"
               >
                 <SendIcon className="h-4 w-4" />
               </button>
@@ -1583,14 +1583,14 @@ export function VideoChatPage() {
               setConsentModalOpen(false);
               setConsentPendingStart(false);
             }}
-            className="min-h-[44px] rounded-full border border-[var(--jilie-border-strong)] px-4 text-sm font-semibold text-[var(--jilie-text)] hover:border-[#2563EB]"
+            className="min-h-[44px] rounded-full border border-[var(--jilie-border-strong)] px-4 text-sm font-semibold text-[var(--jilie-text)] hover:border-[#5B4BDB]"
           >
             Batal
           </button>
           <button
             type="button"
             onClick={handleAcceptMediaConsent}
-            className="min-h-[44px] rounded-full bg-[#1D4ED8] px-5 text-sm font-semibold text-white hover:bg-[#2563EB]"
+            className="min-h-[44px] rounded-full bg-[#5B4BDB] px-5 text-sm font-semibold text-white hover:bg-[#5B4BDB]"
           >
             Izinkan & Lanjutkan
           </button>
@@ -1640,7 +1640,7 @@ export function VideoChatPage() {
               type="checkbox"
               checked={reportForm.also_block}
               onChange={(e) => setReportForm((p) => ({ ...p, also_block: e.target.checked }))}
-              className="h-4 w-4 accent-[#1D4ED8]"
+              className="h-4 w-4 accent-[#5B4BDB]"
             />
             <span>Sekaligus blokir pengguna ini agar tidak pernah bertemu kembali</span>
           </label>
