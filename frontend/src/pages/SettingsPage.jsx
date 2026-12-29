@@ -166,7 +166,7 @@ export function SettingsPage() {
             Pengaturan{' '}
             <span className="relative inline-block font-serif-accent font-normal text-[var(--jilie-accent-text)]">
               Tampilan & Privasi
-              <SquiggleUnderline color="#FACC15" className="absolute -bottom-1.5 left-0 h-2.5 w-full" />
+              <SquiggleUnderline color="#FFE07D" className="absolute -bottom-1.5 left-0 h-2.5 w-full" />
             </span>
           </h1>
           <p className="mt-2 text-sm text-[var(--jilie-text-secondary)]">
@@ -180,7 +180,7 @@ export function SettingsPage() {
         </div>
 
         <div className="mt-8 space-y-8">
-          <section className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm">
+          <section className="rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm">
             <h2 className="text-lg font-bold text-[var(--jilie-text)]">Tema Tampilan</h2>
             <p className="mt-1 text-xs text-[var(--jilie-text-muted)]">
               Pilih tampilan gelap (Midnight Blue) atau terang (Ice White Blue). Perubahan langsung diterapkan di semua halaman.
@@ -192,18 +192,18 @@ export function SettingsPage() {
                 onClick={() => setTheme('dark')}
                 className={`flex min-h-[64px] items-center justify-between rounded-2xl border-2 px-4 py-3 text-left transition-all ${
                   theme === 'dark'
-                    ? 'border-[#2563EB] bg-[#070C18] text-white'
-                    : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text)] hover:border-[#2563EB]'
+                    ? 'border-[#5B4BDB] bg-[#070C18] text-white'
+                    : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text)] hover:border-[#5B4BDB]'
                 }`}
               >
                 <div>
                   <p className="text-sm font-bold">Mode Gelap</p>
-                  <p className={`text-xs ${theme === 'dark' ? 'text-[#93C5FD]' : 'text-[var(--jilie-text-muted)]'}`}>
+                  <p className={`text-xs ${theme === 'dark' ? 'text-[#C4B5FD]' : 'text-[var(--jilie-text-muted)]'}`}>
                     Midnight Navy & Biru Kobalt
                   </p>
                 </div>
                 {theme === 'dark' && (
-                  <span className="rounded-full bg-[#FACC15] px-2.5 py-0.5 text-xs font-bold text-[#091229]">Aktif</span>
+                  <span className="rounded-full bg-[#FFE07D] px-2.5 py-0.5 text-xs font-bold text-[#16171F]">Aktif</span>
                 )}
               </button>
 
@@ -213,24 +213,24 @@ export function SettingsPage() {
                 onClick={() => setTheme('light')}
                 className={`flex min-h-[64px] items-center justify-between rounded-2xl border-2 px-4 py-3 text-left transition-all ${
                   theme === 'light'
-                    ? 'border-[#1D4ED8] bg-[#FFFFFF] text-[#091229]'
-                    : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text)] hover:border-[#2563EB]'
+                    ? 'border-[#5B4BDB] bg-[#FFFFFF] text-[#16171F]'
+                    : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text)] hover:border-[#5B4BDB]'
                 }`}
               >
                 <div>
                   <p className="text-sm font-bold">Mode Terang</p>
-                  <p className={`text-xs ${theme === 'light' ? 'text-[#1D4ED8]' : 'text-[var(--jilie-text-muted)]'}`}>
+                  <p className={`text-xs ${theme === 'light' ? 'text-[#5B4BDB]' : 'text-[var(--jilie-text-muted)]'}`}>
                     Ice White & Biru Cerah
                   </p>
                 </div>
                 {theme === 'light' && (
-                  <span className="rounded-full bg-[#1D4ED8] px-2.5 py-0.5 text-xs font-bold text-white">Aktif</span>
+                  <span className="rounded-full bg-[#5B4BDB] px-2.5 py-0.5 text-xs font-bold text-white">Aktif</span>
                 )}
               </button>
             </div>
           </section>
 
-          <section className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm">
+          <section className="rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm">
             <h2 className="text-lg font-bold text-[var(--jilie-text)]">Privasi Wilayah & Interaksi</h2>
             <p className="mt-1 text-xs text-[var(--jilie-text-muted)]">
               Lokasi profil tetap digunakan oleh sistem pencocokan, tetapi Anda bebas menyembunyikan nama kota dari layar partner.
@@ -272,7 +272,7 @@ export function SettingsPage() {
           </section>
 
           {needsSafetyGate && (
-            <section className="rounded-[24px] border-2 border-[#2563EB] bg-[var(--jilie-surface)] p-6 shadow-sm">
+            <section className="rounded-[28px] border-2 border-[#5B4BDB] bg-[var(--jilie-surface)] p-6 shadow-sm">
               <h2 className="text-lg font-bold text-[var(--jilie-text)]">Lengkapi Pemeriksaan Usia & Kebijakan Keamanan</h2>
               <p className="mt-1 text-sm text-[var(--jilie-text-secondary)]">
                 Diperlukan sebelum akun Anda dapat menggunakan ruang video chat.
@@ -363,7 +363,7 @@ export function SettingsPage() {
                     required
                     checked={safetyForm.accept_safety_policy}
                     onChange={(e) => setSafetyForm((p) => ({ ...p, accept_safety_policy: e.target.checked }))}
-                    className="mt-1 h-5 w-5 shrink-0 accent-[#1D4ED8]"
+                    className="mt-1 h-5 w-5 shrink-0 accent-[#5B4BDB]"
                   />
                   <span>Saya berusia 18 tahun ke atas dan menyetujui aturan keamanan serta moderasi Jilie.</span>
                 </label>
@@ -371,7 +371,7 @@ export function SettingsPage() {
                 <button
                   type="submit"
                   disabled={savingSafety}
-                  className="min-h-[44px] w-full rounded-full bg-[#1D4ED8] px-6 text-sm font-bold text-white hover:bg-[#2563EB] disabled:opacity-60 sm:w-auto"
+                  className="min-h-[44px] w-full rounded-full bg-[#5B4BDB] px-6 text-sm font-bold text-white hover:bg-[#5B4BDB] disabled:opacity-60 sm:w-auto"
                 >
                   {savingSafety ? 'Menyimpan...' : 'Simpan Verifikasi Keamanan'}
                 </button>
@@ -379,7 +379,7 @@ export function SettingsPage() {
             </section>
           )}
 
-          <section className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm">
+          <section className="rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm">
             <h2 className="text-lg font-bold text-[var(--jilie-text)]">Daftar Pengguna Diblokir</h2>
             <p className="mt-1 text-xs text-[var(--jilie-text-muted)]">
               Pengguna pada daftar ini tidak akan pernah dipasangkan kembali dengan Anda di semua cakupan wilayah.
@@ -409,7 +409,7 @@ export function SettingsPage() {
                       <button
                         type="button"
                         onClick={() => handleUnblock(item.blocked_user_id)}
-                        className="min-h-[44px] rounded-full border border-[var(--jilie-border-strong)] px-4 text-xs font-semibold text-[var(--jilie-text)] hover:border-[#2563EB]"
+                        className="min-h-[44px] rounded-full border border-[var(--jilie-border-strong)] px-4 text-xs font-semibold text-[var(--jilie-text)] hover:border-[#5B4BDB]"
                       >
                         Buka blokir
                       </button>
