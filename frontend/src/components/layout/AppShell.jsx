@@ -32,24 +32,24 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
   const showMobileBottomNav = isAuthenticated && !hideFooter;
 
   const navLinkClass = ({ isActive }) =>
-    `inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold transition-all active:scale-[0.97] ${
+    `inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-all active:scale-[0.96] ${
       isActive
-        ? 'bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
+        ? 'bg-[var(--jilie-dock-bg)] text-white'
         : 'text-[var(--jilie-text-secondary)] hover:bg-[var(--jilie-surface-alt)] hover:text-[var(--jilie-text)]'
     }`;
 
   const bottomNavClass = ({ isActive }) =>
-    `flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-[11px] font-semibold transition-all active:scale-[0.94] ${
+    `flex h-12 w-12 items-center justify-center rounded-full transition-all active:scale-[0.92] ${
       isActive
-        ? 'bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)] shadow-xs'
-        : 'text-[var(--jilie-text-muted)] hover:text-[var(--jilie-text)]'
+        ? 'bg-[var(--jilie-dock-pill)] text-white shadow-lg'
+        : 'text-white/60 hover:bg-white/10 hover:text-white'
     }`;
 
   return (
     <div className="flex min-h-dvh flex-col bg-[var(--jilie-bg)] text-[var(--jilie-text)] transition-colors duration-200">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#1D4ED8] focus:px-4 focus:py-2 text-sm font-semibold text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#5B4BDB] focus:px-4 focus:py-2 text-sm font-semibold text-white"
       >
         Langsung ke konten utama
       </a>
@@ -126,7 +126,7 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
                 </>
               ) : (
                 <>
-                  <MoonIcon className="h-4 w-4 text-[#1D4ED8]" />
+                  <MoonIcon className="h-4 w-4 text-[#5B4BDB]" />
                   <span className="hidden lg:inline">Gelap</span>
                 </>
               )}
@@ -136,7 +136,7 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
               <div className="hidden items-center gap-2 md:flex">
                 <Link
                   to="/profile"
-                  className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[var(--jilie-border)] bg-[var(--jilie-surface)] py-1 pl-1.5 pr-3.5 hover:border-[#2563EB]"
+                  className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[var(--jilie-border)] bg-[var(--jilie-surface)] py-1 pl-1.5 pr-3.5 transition-all hover:border-[#8576EE]"
                 >
                   <UserAvatar src={user?.profile?.avatar_url} name={user?.profile?.display_name || user?.name} size="sm" />
                   <span className="max-w-[130px] truncate text-sm font-semibold text-[var(--jilie-text)]">
@@ -155,7 +155,7 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
               <div className="hidden items-center gap-2 md:flex">
                 <Link
                   to="/login"
-                  className="inline-flex min-h-[40px] items-center rounded-xl border-[1.5px] border-[var(--jilie-ink)] bg-[#2563EB] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+                  className="inline-flex min-h-[42px] items-center rounded-full bg-[var(--jilie-dock-bg)] px-5 text-sm font-semibold text-white transition-all hover:bg-[#5B4BDB] active:scale-[0.97]"
                 >
                   Masuk dengan Google
                 </Link>
@@ -229,7 +229,7 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
                   <Link
                     to="/login"
                     onClick={() => setMobileOpen(false)}
-                    className="mt-1 inline-flex min-h-[46px] items-center justify-center rounded-xl border-[1.5px] border-[var(--jilie-ink)] bg-[#2563EB] px-5 text-sm font-bold text-white"
+                    className="mt-1 inline-flex min-h-[46px] items-center justify-center rounded-full bg-[var(--jilie-dock-bg)] px-5 text-sm font-bold text-white transition-all hover:bg-[#5B4BDB]"
                   >
                     Masuk dengan Google
                   </Link>
@@ -274,10 +274,7 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
               ) : (
                 <>
                   <Link to="/login" className="min-h-[44px] inline-flex items-center hover:text-[var(--jilie-text)]">
-                    Masuk
-                  </Link>
-                  <Link to="/register" className="min-h-[44px] inline-flex items-center hover:text-[var(--jilie-text)]">
-                    Buat Akun
+                    Masuk dengan Google
                   </Link>
                 </>
               )}
@@ -289,28 +286,21 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
       {showMobileBottomNav && (
         <nav
           aria-label="Navigasi cepat bawah"
-          style={{
-            backgroundColor: 'var(--jilie-header-bg)',
-            paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))',
-          }}
-          className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-1 border-t border-[var(--jilie-border)] px-2 pt-1.5 backdrop-blur-md md:hidden"
+          style={{ bottom: 'max(0.85rem, env(safe-area-inset-bottom))' }}
+          className="fixed left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[var(--jilie-dock-bg)] p-2 shadow-2xl md:hidden"
         >
-          <NavLink to="/chat" className={bottomNavClass}>
+          <NavLink to="/chat" aria-label="Video Chat" className={bottomNavClass}>
             <VideoIcon className="h-5 w-5" />
-            <span>Chat</span>
           </NavLink>
-          <NavLink to="/profile" className={bottomNavClass}>
+          <NavLink to="/profile" aria-label="Profil" className={bottomNavClass}>
             <UserIcon className="h-5 w-5" />
-            <span>Profil</span>
           </NavLink>
-          <NavLink to="/settings" className={bottomNavClass}>
+          <NavLink to="/settings" aria-label="Pengaturan" className={bottomNavClass}>
             <SlidersIcon className="h-5 w-5" />
-            <span>Atur</span>
           </NavLink>
           {isStaff && (
-            <NavLink to="/admin" className={bottomNavClass}>
+            <NavLink to="/admin" aria-label="Admin" className={bottomNavClass}>
               <AdminIcon className="h-5 w-5" />
-              <span>Admin</span>
             </NavLink>
           )}
         </nav>
