@@ -40,24 +40,37 @@ html.dark {
   --jilie-ink: #3B558A;
   --jilie-card-blue: #162B5A;
   --jilie-card-blue-text: #EFF6FF;
+  --jilie-pastel-lavender: #3B2E8A;
+  --jilie-pastel-lavender-text: #F5F3FF;
+  --jilie-pastel-pink: #5B1F57;
+  --jilie-pastel-pink-text: #FDF2FC;
+  --jilie-pastel-peach: #6B4514;
+  --jilie-pastel-peach-text: #FFF7ED;
+  --jilie-pastel-yellow: #614E11;
+  --jilie-pastel-yellow-text: #FEFCE8;
+  --jilie-pastel-sky: #124066;
+  --jilie-pastel-sky-text: #F0F9FF;
+  --jilie-dock-bg: #11121A;
+  --jilie-dock-pill: #7C6EE6;
+  --jilie-shadow-soft: 0 14px 32px -14px rgba(0, 0, 0, 0.55);
 }
 
 html.light {
   color-scheme: light;
-  --jilie-bg: #F6F5FC;
+  --jilie-bg: #F3F1FC;
   --jilie-surface: #FFFFFF;
-  --jilie-surface-alt: #F0EEFA;
-  --jilie-surface-hover: #E6E2F8;
-  --jilie-header-bg: rgba(246, 245, 252, 0.90);
-  --jilie-footer-bg: #EFEDF9;
-  --jilie-border: #E0DCF2;
-  --jilie-border-strong: #C4BCE8;
-  --jilie-text: #181433;
+  --jilie-surface-alt: #EFEDF9;
+  --jilie-surface-hover: #E5E1F8;
+  --jilie-header-bg: rgba(243, 241, 252, 0.90);
+  --jilie-footer-bg: #ECE9F8;
+  --jilie-border: #E2DEF4;
+  --jilie-border-strong: #C9C1EA;
+  --jilie-text: #16171F;
   --jilie-text-secondary: #433E63;
-  --jilie-text-muted: #686387;
+  --jilie-text-muted: #666185;
   --jilie-accent-text: #5B4BDB;
-  --jilie-gold-text: #D97706;
-  --jilie-accent-soft-bg: #ECE9FC;
+  --jilie-gold-text: #C26B00;
+  --jilie-accent-soft-bg: #EAE6FD;
   --jilie-accent-soft-text: #3E2EB8;
   --jilie-error-bg: #FEF2F2;
   --jilie-error-border: #FCA5A5;
@@ -71,13 +84,25 @@ html.light {
   --jilie-stamp-bg: #FFFFFF;
   --jilie-stamp-stroke: #B8AEE6;
   --jilie-stamp-text: #5B4BDB;
-  --jilie-bubble-partner-bg: #EFEDFC;
-  --jilie-ink: #181433;
+  --jilie-bubble-partner-bg: #EFEDFB;
+  --jilie-ink: #16171F;
   --jilie-card-blue: #DDD6FE;
-  --jilie-card-blue-text: #181433;
-  --jilie-hero-gradient: linear-gradient(180deg, #7C6CF0 0%, #A99FF5 52%, #F6F5FC 100%);
-  --jilie-progress-card: linear-gradient(135deg, #4338CA 0%, #6D5CE7 100%);
-  --jilie-shadow-soft: 0 12px 30px -12px rgba(91, 75, 219, 0.14), 0 2px 6px rgba(24, 20, 51, 0.04);
+  --jilie-card-blue-text: #16171F;
+  --jilie-pastel-lavender: #8576EE;
+  --jilie-pastel-lavender-text: #FFFFFF;
+  --jilie-pastel-pink: #F597EE;
+  --jilie-pastel-pink-text: #16171F;
+  --jilie-pastel-peach: #FFC67D;
+  --jilie-pastel-peach-text: #16171F;
+  --jilie-pastel-yellow: #FFE07D;
+  --jilie-pastel-yellow-text: #16171F;
+  --jilie-pastel-sky: #88D0FC;
+  --jilie-pastel-sky-text: #16171F;
+  --jilie-dock-bg: #16171F;
+  --jilie-dock-pill: #8576EE;
+  --jilie-hero-gradient: linear-gradient(180deg, #8576EE 0%, #B7AEF8 52%, #F3F1FC 100%);
+  --jilie-progress-card: linear-gradient(135deg, #6B5CE7 0%, #9486F5 100%);
+  --jilie-shadow-soft: 0 14px 32px -12px rgba(91, 75, 219, 0.16), 0 2px 6px rgba(22, 23, 31, 0.04);
 }
 
 @layer base {
@@ -228,10 +253,10 @@ html.light {
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(37, 99, 235, 0.25) 110deg,
-    #5B4BDB 230deg,
-    #60A5FA 305deg,
-    #FACC15 360deg
+    rgba(133, 118, 238, 0.25) 110deg,
+    #8576EE 220deg,
+    #F597EE 305deg,
+    #FFC67D 360deg
   );
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5.5px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5.5px));
@@ -242,13 +267,45 @@ html.light {
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(250, 204, 21, 0.25) 120deg,
-    #FACC15 260deg,
-    #5B4BDB 360deg
+    rgba(255, 198, 125, 0.28) 120deg,
+    #FFC67D 245deg,
+    #8576EE 360deg
   );
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5.5px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5.5px));
   animation: jilie-orbit-spin 0.85s linear infinite;
+}
+
+.jilie-card-shadow {
+  box-shadow: var(--jilie-shadow-soft);
+}
+
+.jilie-stacked-card {
+  position: relative;
+}
+
+.jilie-stacked-card::before {
+  content: "";
+  position: absolute;
+  inset: 14px 16px -10px 16px;
+  border-radius: 28px;
+  background: var(--jilie-pastel-lavender);
+  opacity: 0.34;
+  transform: rotate(-1.6deg);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.jilie-stacked-card::after {
+  content: "";
+  position: absolute;
+  inset: 22px 28px -18px 28px;
+  border-radius: 28px;
+  background: var(--jilie-pastel-pink);
+  opacity: 0.28;
+  transform: rotate(1.2deg);
+  z-index: 0;
+  pointer-events: none;
 }
 
 .animate-jilie-stage-enter {
