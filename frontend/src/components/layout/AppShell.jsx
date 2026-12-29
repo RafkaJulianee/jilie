@@ -32,16 +32,16 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
   const showMobileBottomNav = isAuthenticated && !hideFooter;
 
   const navLinkClass = ({ isActive }) =>
-    `inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 text-sm font-semibold transition-colors ${
+    `inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold transition-all active:scale-[0.97] ${
       isActive
-        ? 'text-[var(--jilie-accent-text)] underline decoration-2 underline-offset-8'
-        : 'text-[var(--jilie-text-secondary)] hover:text-[var(--jilie-text)]'
+        ? 'bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
+        : 'text-[var(--jilie-text-secondary)] hover:bg-[var(--jilie-surface-alt)] hover:text-[var(--jilie-text)]'
     }`;
 
   const bottomNavClass = ({ isActive }) =>
-    `flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[11px] font-semibold transition-colors ${
+    `flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-[11px] font-semibold transition-all active:scale-[0.94] ${
       isActive
-        ? 'bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
+        ? 'bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)] shadow-xs'
         : 'text-[var(--jilie-text-muted)] hover:text-[var(--jilie-text)]'
     }`;
 
@@ -117,7 +117,7 @@ export function AppShell({ children, fullWidth = false, hideFooter = false }) {
               aria-label={isDark ? 'Ubah ke mode terang' : 'Ubah ke mode gelap'}
               aria-pressed={!isDark}
               title={isDark ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
-              className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-full border border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-3 text-sm font-semibold text-[var(--jilie-text)] transition-colors hover:border-[#2563EB]"
+              className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-full border border-[var(--jilie-border)] bg-[var(--jilie-surface)] px-3 text-sm font-semibold text-[var(--jilie-text)] transition-all hover:border-[#5B4BDB] active:scale-[0.96]"
             >
               {isDark ? (
                 <>
