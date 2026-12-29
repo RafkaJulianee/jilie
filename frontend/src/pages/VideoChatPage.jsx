@@ -636,14 +636,14 @@ export function VideoChatPage() {
               {!checks.email_verified && (
                 <Link
                   to="/profile"
-                  className="inline-flex min-h-[44px] items-center rounded-full bg-[#1D4ED8] px-5 text-sm font-semibold text-white hover:bg-[#2563EB]"
+                  className="inline-flex min-h-[44px] items-center rounded-full bg-[#5B4BDB] px-5 text-sm font-semibold text-white transition-all hover:bg-[#4A3BC7] active:scale-[0.97]"
                 >
                   Verifikasi Email di Profil
                 </Link>
               )}
               <Link
                 to="/settings"
-                className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-5 text-sm font-semibold text-[var(--jilie-text)] hover:border-[#2563EB]"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] px-5 text-sm font-semibold text-[var(--jilie-text)] transition-all hover:border-[#5B4BDB] active:scale-[0.97]"
               >
                 Lengkapi Usia & Lokasi di Pengaturan
               </Link>
@@ -892,7 +892,7 @@ export function VideoChatPage() {
                     </div>
                   ) : (
                     <div className="relative z-10 mx-auto max-w-sm">
-                      <ConcentricRings color="#1D4ED8" className="pointer-events-none mx-auto mb-2.5 h-14 w-14 opacity-90 sm:mb-4 sm:h-20 sm:w-20" />
+                      <ConcentricRings color="#5B4BDB" className="pointer-events-none mx-auto mb-2.5 h-14 w-14 opacity-90 sm:mb-4 sm:h-20 sm:w-20" />
                       <h1 className="text-xl font-extrabold text-[var(--jilie-text)] sm:text-3xl">
                         Siap{' '}
                         <span className="relative inline-block font-serif-accent font-normal text-[var(--jilie-accent-text)]">
@@ -1067,7 +1067,7 @@ export function VideoChatPage() {
                                 onClick={() => handleSelectPipCorner(corner.key)}
                                 className={`min-h-[38px] rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
                                   pipCorner === corner.key
-                                    ? 'border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
+                                    ? 'border-[#5B4BDB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
                                     : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#2563EB]'
                                 }`}
                               >
@@ -1082,7 +1082,7 @@ export function VideoChatPage() {
                               onClick={() => handleToggleSelfPosition(false)}
                               className={`min-h-[38px] rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
                                 !selfFirst
-                                  ? 'border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
+                                  ? 'border-[#5B4BDB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
                                   : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#2563EB]'
                               }`}
                             >
@@ -1093,7 +1093,7 @@ export function VideoChatPage() {
                               onClick={() => handleToggleSelfPosition(true)}
                               className={`min-h-[38px] rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
                                 selfFirst
-                                  ? 'border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
+                                  ? 'border-[#5B4BDB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
                                   : 'border-[var(--jilie-border)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text-secondary)] hover:border-[#2563EB]'
                               }`}
                             >
@@ -1325,7 +1325,7 @@ export function VideoChatPage() {
                 title="Text Chat"
                 className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden ${
                   chatOpen
-                    ? 'border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
+                    ? 'border-[#5B4BDB] bg-[var(--jilie-accent-soft-bg)] text-[var(--jilie-accent-soft-text)]'
                     : 'border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)] text-[var(--jilie-text)] hover:border-[#2563EB]'
                 }`}
               >
