@@ -177,7 +177,7 @@ export function ProfilePage() {
               Profil{' '}
               <span className="relative inline-block font-serif-accent font-normal text-[var(--jilie-accent-text)]">
                 Pengguna
-                <SquiggleUnderline color="#FACC15" className="absolute -bottom-1.5 left-0 h-2.5 w-full" />
+                <SquiggleUnderline color="#FFE07D" className="absolute -bottom-1.5 left-0 h-2.5 w-full" />
               </span>
             </h1>
             <p className="mt-2 text-sm text-[var(--jilie-text-secondary)]">
@@ -227,7 +227,7 @@ export function ProfilePage() {
 
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
           <aside className="lg:col-span-4">
-            <div className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-[var(--jilie-shadow-soft)]">
+            <div className="rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-[var(--jilie-shadow-soft)]">
               <div className="flex flex-col items-center text-center">
                 <UserAvatar
                   src={user?.profile?.avatar_url}
@@ -252,7 +252,7 @@ export function ProfilePage() {
                 />
                 <label
                   htmlFor="avatar-upload-input"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#1D4ED8] px-4 text-sm font-bold text-white transition-colors hover:bg-[#2563EB]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#5B4BDB] px-4 text-sm font-bold text-white transition-colors hover:bg-[#5B4BDB]"
                 >
                   {avatarBusy ? 'Mengunggah...' : 'Unggah Foto Profil'}
                 </label>
@@ -274,7 +274,7 @@ export function ProfilePage() {
           <section className="lg:col-span-8">
             <form
               onSubmit={handleSaveProfile}
-              className="space-y-5 rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm"
+              className="space-y-5 rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm"
             >
               <h2 className="text-lg font-bold text-[var(--jilie-text)]">Detail Profil & Lokasi</h2>
 
@@ -449,14 +449,14 @@ export function ProfilePage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="min-h-[46px] w-full rounded-full bg-[#1D4ED8] px-7 text-sm font-bold text-white transition-colors hover:bg-[#2563EB] disabled:opacity-60 sm:w-auto"
+                  className="min-h-[46px] w-full rounded-full bg-[#5B4BDB] px-7 text-sm font-bold text-white transition-colors hover:bg-[#5B4BDB] disabled:opacity-60 sm:w-auto"
                 >
                   {saving ? 'Menyimpan...' : 'Simpan Perubahan'}
                 </button>
               </div>
             </form>
 
-            <div className="mt-8 rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm">
+            <div className="mt-8 rounded-[28px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm">
               <h2 className="text-lg font-bold text-[var(--jilie-text)]">Riwayat Sesi Video Terakhir</h2>
               <p className="mt-1 text-xs text-[var(--jilie-text-muted)]">
                 Hanya menyimpan metadata waktu dan cakupan wilayah. Video dan audio tidak pernah direkam.
