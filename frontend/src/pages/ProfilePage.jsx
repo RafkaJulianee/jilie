@@ -208,7 +208,7 @@ export function ProfilePage() {
                 type="button"
                 onClick={handleResendVerification}
                 disabled={resendBusy}
-                className="min-h-[44px] rounded-full bg-[#1D4ED8] px-4 text-xs font-semibold text-white hover:bg-[#2563EB] disabled:opacity-60"
+                className="min-h-[44px] rounded-full bg-[#5B4BDB] px-4 text-xs font-semibold text-white transition-all hover:bg-[#4A3BC7] active:scale-[0.97] disabled:opacity-60"
               >
                 {resendBusy ? 'Mengirim...' : 'Kirim ulang tautan verifikasi'}
               </button>
@@ -216,7 +216,7 @@ export function ProfilePage() {
                 <button
                   type="button"
                   onClick={handleVerifyLocalLink}
-                  className="min-h-[44px] rounded-full border border-[#2563EB] bg-[var(--jilie-accent-soft-bg)] px-4 text-xs font-semibold text-[var(--jilie-accent-soft-text)]"
+                  className="min-h-[44px] rounded-full border border-[#5B4BDB] bg-[var(--jilie-accent-soft-bg)] px-4 text-xs font-semibold text-[var(--jilie-accent-soft-text)]"
                 >
                   Verifikasi sekarang (mode lokal)
                 </button>
@@ -227,7 +227,7 @@ export function ProfilePage() {
 
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
           <aside className="lg:col-span-4">
-            <div className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-sm">
+            <div className="rounded-[24px] border border-[var(--jilie-border)] bg-[var(--jilie-surface)] p-6 shadow-[var(--jilie-shadow-soft)]">
               <div className="flex flex-col items-center text-center">
                 <UserAvatar
                   src={user?.profile?.avatar_url}
