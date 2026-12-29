@@ -24,8 +24,8 @@ function ToggleRow({ id, label, description, checked, onChange, disabled }) {
         aria-checked={checked}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors ${
-          checked ? 'border-[#1D4ED8] bg-[#1D4ED8]' : 'border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)]'
+        className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-all active:scale-[0.95] ${
+          checked ? 'border-[#5B4BDB] bg-[#5B4BDB]' : 'border-[var(--jilie-border-strong)] bg-[var(--jilie-surface-alt)]'
         }`}
       >
         <span
