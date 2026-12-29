@@ -1,9 +1,14 @@
-import { useEffect } from 'react';
+import { useEffect, useId } from 'react';
 import { CloseIcon } from '../icons/Icons';
 
 export function Modal({ open, onClose, title, description, children, maxWidth = 'max-w-lg' }) {
+  const titleId = useId();
+
   useEffect(() => {
     if (!open) return undefined;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -12,7 +17,10 @@ export function Modal({ open, onClose, title, description, children, maxWidth = 
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [open, onClose]);
 
   if (!open) return null;
@@ -22,7 +30,7 @@ export function Modal({ open, onClose, title, description, children, maxWidth = 
       className="fixed inset-0 z-50 flex items-end justify-center bg-[#04070E]/75 p-0 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="jilie-modal-title"
+      aria-labelledby={titleId}
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose?.();
@@ -36,7 +44,7 @@ export function Modal({ open, onClose, title, description, children, maxWidth = 
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--jilie-border-strong)] sm:hidden" aria-hidden="true" />
         <div className="flex items-start justify-between gap-4 border-b border-[var(--jilie-border)] pb-4">
           <div>
-            <h2 id="jilie-modal-title" className="text-lg font-bold text-[var(--jilie-text)]">
+            <h2 id={titleId} className="text-lg font-bold text-[var(--jilie-text)]">
               {title}
             </h2>
             {description && <p className="mt-1 text-sm text-[var(--jilie-text-muted)]">{description}</p>}
