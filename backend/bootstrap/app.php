@@ -3,6 +3,7 @@
 use App\Http\Middleware\EnsureAccountActive;
 use App\Http\Middleware\EnsureRole;
 use App\Http\Middleware\EnsureSafetyVerified;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\VerifyInternalSecret;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
@@ -20,6 +21,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->append(SecurityHeaders::class);
+
         $middleware->alias([
             'active' => EnsureAccountActive::class,
             'safety.verified' => EnsureSafetyVerified::class,
